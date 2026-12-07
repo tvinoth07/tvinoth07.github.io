@@ -1,0 +1,11 @@
+# The resume is shared on request only, never published
+*.docx
+*.doc
+*.pdf
+*[Rr]esume*
+
+# Original photo (the site uses assets/me.webp)
+assets/me.png
+
+# Local screenshot helper
+_shot_tmp.html
