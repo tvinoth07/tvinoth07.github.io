@@ -633,13 +633,34 @@
     const name = `${f.first} ${f.last || ""}`.trim();
     sent.className = "mono tiny sent";
     if (f._honey) { form.reset(); renderPayload(); sent.textContent = "> message sent ✓"; return; } // bot trap
-    if (!C.web3formsKey) {
+    const g = C.googleForm || {};
+    const useGoogle = !!(g.action && g.name && g.email && g.message);
+    if (!C.web3formsKey && !useGoogle) {
       sent.className = "mono tiny sent err";
       sent.innerHTML = `&gt; the form isn't switched on yet. Please email me at ${mailLink()}.`;
       return;
     }
     sendBtn.disabled = true; sendBtn.textContent = "Sending…";
     sent.textContent = "> transmitting packet…";
+    const delivered = () => {
+      form.reset(); renderPayload();
+      sent.className = "mono tiny sent ok";
+      sent.textContent = `> message delivered ✓ Thank you, ${f.first}. I'll reply to ${f.email} soon.`;
+    };
+    if (useGoogle) {
+      // Google Form: the answer is saved in the form's sheet and Google emails a notification.
+      // Google doesn't let the page read its reply ("no-cors"), so a completed request counts as delivered.
+      try {
+        const body = new URLSearchParams({ [g.name]: name, [g.email]: f.email, [g.message]: f.message });
+        await fetch(g.action, { method: "POST", mode: "no-cors", body });
+        delivered();
+      } catch {
+        fail("no connection to the mail service");
+      } finally {
+        sendBtn.disabled = false; sendBtn.textContent = "Send Message →";
+      }
+      return;
+    }
     try {
       const r = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
@@ -653,11 +674,8 @@
         }),
       });
       const res = await r.json().catch(() => ({}));
-      if (r.ok && res.success) {
-        form.reset(); renderPayload();
-        sent.className = "mono tiny sent ok";
-        sent.textContent = `> message delivered ✓ Thank you, ${f.first}. I'll reply to ${f.email} soon.`;
-      } else fail(res.message || "the mail service refused it");
+      if (r.ok && res.success) delivered();
+      else fail(res.message || "the mail service refused it");
     } catch {
       fail("no connection to the mail service");
     } finally {

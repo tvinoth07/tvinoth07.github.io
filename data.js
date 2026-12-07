@@ -385,9 +385,12 @@ window.PORTFOLIO = {
 
   contact: {
     email: "tvinothkumar004@gmail.com",
-    // The contact form sends through Web3Forms (free, 250 messages a month). Get the key at
-    // https://web3forms.com: type your email there and the "Access Key" arrives by mail; paste it here.
-    // Messages then arrive in that inbox. The key only lets people send TO you, so it is safe in public code.
+    // Contact form, option 1 (in use): a Google Form. Messages are saved in the form's Google Sheet and
+    // Google emails you each one (Responses tab → ⋮ → "Get email notifications for new responses").
+    //   action  = the form's ".../formResponse" address
+    //   name / email / message = the "entry.NNNN" id of each of the three questions
+    googleForm: { action: "", name: "", email: "", message: "" },
+    // Option 2: Web3Forms (https://web3forms.com, free access key by email). Used only when no Google Form is set.
     web3formsKey: "",
     phone: "",            // add "+91 ..." if you want it shown publicly
     github: "",           // e.g. "https://github.com/your-username"
