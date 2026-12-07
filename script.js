@@ -619,13 +619,13 @@
   };
   form.addEventListener("input", renderPayload);
   renderPayload();
-  // the message is sent straight from the page through FormSubmit (no mail app needed);
-  // if the service can't be reached, it falls back to opening the visitor's mail app
-  const sendBtn = $("#sendBtn"), sent = $("#sent");
-  const mailtoFallback = (f, name) => {
-    const subject = encodeURIComponent(`Portfolio enquiry from ${name}`);
-    const bodyTxt = encodeURIComponent(`${f.message}\n\n— ${name} (${f.email})`);
-    location.href = `mailto:${D.contact.email}?subject=${subject}&body=${bodyTxt}`;
+  // The message is sent straight from the page through Web3Forms (no mail app). The page never opens
+  // the mail app by itself: if sending fails, it says so and shows the email address as a link.
+  const sendBtn = $("#sendBtn"), sent = $("#sent"), C = D.contact;
+  const mailLink = () => `<a href="mailto:${esc(C.email)}">${esc(C.email)}</a>`;
+  const fail = (why) => {
+    sent.className = "mono tiny sent err";
+    sent.innerHTML = `&gt; not sent: ${esc(why)}. Please try again in a minute, or email me at ${mailLink()}.`;
   };
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -633,30 +633,33 @@
     const name = `${f.first} ${f.last || ""}`.trim();
     sent.className = "mono tiny sent";
     if (f._honey) { form.reset(); renderPayload(); sent.textContent = "> message sent ✓"; return; } // bot trap
-    if (!D.contact.formEndpoint) { mailtoFallback(f, name); sent.textContent = "> opening your mail app with the message ready ✓"; return; }
+    if (!C.web3formsKey) {
+      sent.className = "mono tiny sent err";
+      sent.innerHTML = `&gt; the form isn't switched on yet. Please email me at ${mailLink()}.`;
+      return;
+    }
     sendBtn.disabled = true; sendBtn.textContent = "Sending…";
     sent.textContent = "> transmitting packet…";
     try {
-      const r = await fetch(D.contact.formEndpoint, {
+      const r = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
-          name, email: f.email, message: f.message,
-          _subject: `Portfolio enquiry from ${name}`, _template: "table", _captcha: "false",
+          access_key: C.web3formsKey,
+          subject: `Portfolio enquiry from ${name}`,
+          from_name: "Portfolio contact form",
+          name, email: f.email, replyto: f.email, message: f.message,
+          botcheck: "",
         }),
       });
       const res = await r.json().catch(() => ({}));
-      if (r.ok && String(res.success) === "true") {
+      if (r.ok && res.success) {
         form.reset(); renderPayload();
-        sent.classList.add("ok");
+        sent.className = "mono tiny sent ok";
         sent.textContent = `> message delivered ✓ Thank you, ${f.first}. I'll reply to ${f.email} soon.`;
-      } else {
-        sent.classList.add("err");
-        sent.textContent = `> not sent: ${res.message || "the mail service refused it"}. Please try again, or email me at ${D.contact.email}.`;
-      }
+      } else fail(res.message || "the mail service refused it");
     } catch {
-      sent.textContent = "> no connection to the mail service, opening your mail app instead…";
-      mailtoFallback(f, name);
+      fail("no connection to the mail service");
     } finally {
       sendBtn.disabled = false; sendBtn.textContent = "Send Message →";
     }
