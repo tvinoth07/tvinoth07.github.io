@@ -11,6 +11,24 @@
   const root = document.documentElement, body = document.body;
 
   /* ---------- accent theme ---------- */
+  /* ---------- light / dark theme (dark is the default; the choice is remembered) ---------- */
+  const setTheme = (t) => {
+    root.dataset.theme = t;
+    const b = $("#themeBtn");
+    if (b) { b.setAttribute("aria-pressed", t === "light"); b.title = t === "light" ? "Switch to dark theme" : "Switch to light theme"; }
+    const m = $('meta[name="theme-color"]');
+    if (m) m.content = t === "light" ? "#f4f4f7" : "#07070a";
+    try { localStorage.setItem("theme", t); } catch {}
+  };
+  setTheme(root.dataset.theme === "light" ? "light" : "dark");
+  $("#themeBtn").addEventListener("click", () => {
+    const next = root.dataset.theme === "light" ? "dark" : "light";
+    // a soft cross-fade between the two themes where the browser supports it
+    if (document.startViewTransition && !still) document.startViewTransition(() => setTheme(next));
+    else setTheme(next);
+    setTimeout(() => window.dispatchEvent(new Event("themechange")), 60);
+  });
+
   const setAccent = (a) => {
     root.dataset.accent = a;
     $$("#swatches button").forEach((b) => b.classList.toggle("on", b.dataset.a === a));
@@ -491,7 +509,7 @@
      ========================================================== */
   const L = D.live;
   const feed = $("#feed"), slotsEl = $("#slots"), cv = $("#rssi"), cx = cv.getContext("2d");
-  const css = (v) => getComputedStyle(root).getPropertyValue(v).trim();
+  const css = (v) => getComputedStyle(cv).getPropertyValue(v).trim(); // read at the canvas: the console keeps its dark colours in the light theme
   let live = false, liveRaf = 0, lastT = 0;
   const t0 = Date.now();
   let pk = 0, lastFeed = 0, lastKpi = 0, rate = 0;
@@ -636,8 +654,11 @@
     const g = C.googleForm || {};
     const useGoogle = !!(g.action && g.name && g.email && g.message);
     if (!C.web3formsKey && !useGoogle) {
-      sent.className = "mono tiny sent err";
-      sent.innerHTML = `&gt; the form isn't switched on yet. Please email me at ${mailLink()}.`;
+      // Until direct sending is set up: open the visitor's mail app with the message already filled in.
+      const subject = `Portfolio message from ${name}`;
+      const text = `${f.message}\n\n— ${name}\n${f.email}`;
+      location.href = `mailto:${C.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+      sent.innerHTML = `&gt; opening your mail app with the message ready — just press Send there. If nothing opens, email me at ${mailLink()}.`;
       return;
     }
     sendBtn.disabled = true; sendBtn.textContent = "Sending…";
