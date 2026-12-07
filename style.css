@@ -443,7 +443,9 @@ body.ready .name span{animation:letter 1.1s var(--ease) forwards,shine 9s ease-i
 .check{display:flex;gap:10px;align-items:flex-start;font-size:.78rem;color:var(--muted)}
 .check input{margin-top:3px;accent-color:var(--a)}
 .form .btn{align-self:flex-end}
-.sent{color:var(--green);min-height:1em}
+.sent{color:var(--green);min-height:1em;line-height:1.6}
+.sent.err{color:#fbbf24}
+.btn.primary:disabled{opacity:.6;cursor:wait;transform:none}
 
 /* FOOTER */
 .foot{padding:90px 5vw 30px;position:relative;overflow:hidden}

@@ -619,13 +619,47 @@
   };
   form.addEventListener("input", renderPayload);
   renderPayload();
-  form.addEventListener("submit", (e) => {
+  // the message is sent straight from the page through FormSubmit (no mail app needed);
+  // if the service can't be reached, it falls back to opening the visitor's mail app
+  const sendBtn = $("#sendBtn"), sent = $("#sent");
+  const mailtoFallback = (f, name) => {
+    const subject = encodeURIComponent(`Portfolio enquiry from ${name}`);
+    const bodyTxt = encodeURIComponent(`${f.message}\n\n— ${name} (${f.email})`);
+    location.href = `mailto:${D.contact.email}?subject=${subject}&body=${bodyTxt}`;
+  };
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const f = Object.fromEntries(new FormData(form));
-    const subject = encodeURIComponent(`Portfolio enquiry from ${f.first} ${f.last || ""}`.trim());
-    const bodyTxt = encodeURIComponent(`${f.message}\n\n— ${f.first} ${f.last || ""} (${f.email})`);
-    location.href = `mailto:${D.contact.email}?subject=${subject}&body=${bodyTxt}`;
-    $("#sent").textContent = "> opening your mail app with the message ready ✓";
+    const name = `${f.first} ${f.last || ""}`.trim();
+    sent.className = "mono tiny sent";
+    if (f._honey) { form.reset(); renderPayload(); sent.textContent = "> message sent ✓"; return; } // bot trap
+    if (!D.contact.formEndpoint) { mailtoFallback(f, name); sent.textContent = "> opening your mail app with the message ready ✓"; return; }
+    sendBtn.disabled = true; sendBtn.textContent = "Sending…";
+    sent.textContent = "> transmitting packet…";
+    try {
+      const r = await fetch(D.contact.formEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name, email: f.email, message: f.message,
+          _subject: `Portfolio enquiry from ${name}`, _template: "table", _captcha: "false",
+        }),
+      });
+      const res = await r.json().catch(() => ({}));
+      if (r.ok && String(res.success) === "true") {
+        form.reset(); renderPayload();
+        sent.classList.add("ok");
+        sent.textContent = `> message delivered ✓ Thank you, ${f.first}. I'll reply to ${f.email} soon.`;
+      } else {
+        sent.classList.add("err");
+        sent.textContent = `> not sent: ${res.message || "the mail service refused it"}. Please try again, or email me at ${D.contact.email}.`;
+      }
+    } catch {
+      sent.textContent = "> no connection to the mail service, opening your mail app instead…";
+      mailtoFallback(f, name);
+    } finally {
+      sendBtn.disabled = false; sendBtn.textContent = "Send Message →";
+    }
   });
 
   /* ---------- mobile menu ---------- */

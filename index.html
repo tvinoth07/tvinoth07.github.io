@@ -239,8 +239,9 @@
       </div>
       <input name="email" type="email" placeholder="Email Address" required />
       <textarea name="message" rows="6" placeholder="Type your message here..." required></textarea>
+      <input name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0" />
       <label class="check"><input type="checkbox" required /> I give permission to contact me at this email address.</label>
-      <button class="btn primary" type="submit">Send Message →</button>
+      <button class="btn primary" type="submit" id="sendBtn">Send Message →</button>
       <p class="mono tiny sent" id="sent"></p>
     </form>
   </div>

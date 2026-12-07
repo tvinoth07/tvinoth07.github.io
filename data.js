@@ -385,6 +385,11 @@ window.PORTFOLIO = {
 
   contact: {
     email: "tvinothkumar004@gmail.com",
+    // The contact form sends through FormSubmit (free, no account). The very first message triggers an
+    // "Activate Form" email from FormSubmit to the address below: click it once, then every message arrives
+    // in your inbox. After activating you may replace the address in this URL with the random code
+    // FormSubmit gives you, so the address isn't in the form's code. Set to "" to go back to the mail app.
+    formEndpoint: "https://formsubmit.co/ajax/tvinothkumar004@gmail.com",
     phone: "",            // add "+91 ..." if you want it shown publicly
     github: "",           // e.g. "https://github.com/your-username"
     linkedin: "",         // e.g. "https://linkedin.com/in/your-username"
