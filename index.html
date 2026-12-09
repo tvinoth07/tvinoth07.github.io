@@ -1,21 +1,21 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" data-accent="crimson">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Vinoth Kumar T — Portfolio</title>
-<meta name="description" content="Vinoth Kumar T — Senior Test Engineer in Railway Safety & Signalling. KAVACH / TCAS field testing with RDSO and the test tools behind it." />
+<title>Vinoth Kumar T â€” Portfolio</title>
+<meta name="description" content="Vinoth Kumar T â€” Senior Test Engineer in Railway Safety & Signalling. KAVACH / TCAS field testing with RDSO and the test tools behind it." />
 <meta name="theme-color" content="#07070a" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Vinoth Kumar T — The KAVACH Engineer" />
-<meta property="og:description" content="Senior Test Engineer · KAVACH / TCAS · Railway safety tools." />
+<meta property="og:title" content="Vinoth Kumar T â€” The KAVACH Engineer" />
+<meta property="og:description" content="Senior Test Engineer Â· KAVACH / TCAS Â· Railway safety tools." />
 <meta property="og:image" content="https://tvinoth07.github.io/assets/me.webp" />
 <meta property="og:url" content="https://tvinoth07.github.io/" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e50914'/%3E%3Ctext x='32' y='46' font-family='Impact,sans-serif' font-size='40' text-anchor='middle' fill='white'%3EV%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=12" />
+<link rel="stylesheet" href="style.css?v=13" />
 <script>try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
 </head>
 <body class="loading">
@@ -34,7 +34,7 @@
 <header class="nav" id="nav">
   <a href="#home" class="brand" aria-label="Home">
     <span class="sig" aria-hidden="true"><i></i><i></i><i></i></span>
-    <span class="brand-t"><b>VINOTH KUMAR</b><small class="mono">KAVACH · TEST ENGINEER</small></span>
+    <span class="brand-t"><b>VINOTH KUMAR</b><small class="mono">KAVACH Â· TEST ENGINEER</small></span>
   </a>
   <nav class="links" id="links">
     <i class="ind" id="navInd" aria-hidden="true"></i>
@@ -82,7 +82,7 @@
     <p class="roleline mono in-3" data-k="roleLine"></p>
     <p class="heroline in-4" data-k="heroLine"></p>
     <div class="cta in-5">
-      <button class="btn light" id="playIntro">▶&nbsp; Play Intro</button>
+      <button class="btn light" id="playIntro">â–¶&nbsp; Play Intro</button>
       <button class="info" id="infoBtn" aria-label="More info">i</button>
     </div>
   </div>
@@ -92,7 +92,7 @@
 
 <!-- LIVE TRACK: one loco + rake running across, signals and RFID tags react to it (illustrative) -->
 <div class="railband" id="railband" aria-hidden="true">
-  <div class="rb-head mono"><span><i class="dot live"></i>// LIVE TRACK</span><span id="rbStat">KAVACH ON-BOARD · — km/h</span></div>
+  <div class="rb-head mono"><span><i class="dot live"></i>// LIVE TRACK</span><span id="rbStat">KAVACH ON-BOARD Â· â€” km/h</span></div>
   <div class="rb-track" id="rbTrack">
     <div class="rb-masts"></div><div class="rb-wire"></div>
     <div class="rb-train" id="rbTrain">
@@ -206,8 +206,8 @@
     <div class="kpis">
       <div class="kpi"><small class="mono">PACKETS DECODED</small><b id="kPk">0</b><span class="mono up" id="kPkRate">+0/s</span></div>
       <div class="kpi"><small class="mono">CRC-32 PASS</small><b id="kCrc">100.00%</b><span class="mono ok">ALL FRAMES VALID</span></div>
-      <div class="kpi"><small class="mono">ACTIVE NODES</small><b id="kNodes">0</b><span class="mono" id="kNodesSub">stations · locos</span></div>
-      <div class="kpi"><small class="mono">SESSION UPTIME</small><b id="kUp">00:00:00</b><span class="mono ok">● RUNNING</span></div>
+      <div class="kpi"><small class="mono">ACTIVE NODES</small><b id="kNodes">0</b><span class="mono" id="kNodesSub">stations Â· locos</span></div>
+      <div class="kpi"><small class="mono">SESSION UPTIME</small><b id="kUp">00:00:00</b><span class="mono ok">â— RUNNING</span></div>
     </div>
     <div class="panels">
       <div class="panel gauge-panel">
@@ -221,15 +221,15 @@
           <text x="100" y="132" class="g-val" id="gVal">0</text>
           <text x="100" y="150" class="g-unit">km/h</text>
         </svg>
-        <div class="gauge-foot mono"><span>PERMITTED <b id="gPerm">120</b></span><span>TARGET <b id="gTgt">—</b></span></div>
+        <div class="gauge-foot mono"><span>PERMITTED <b id="gPerm">120</b></span><span>TARGET <b id="gTgt">â€”</b></span></div>
       </div>
       <div class="panel feed-panel">
-        <div class="ph mono">PACKET STREAM <span class="state ok">● LIVE</span></div>
+        <div class="ph mono">PACKET STREAM <span class="state ok">â— LIVE</span></div>
         <div class="feed-head mono"><span>TIME</span><span>NODE</span><span>TYPE</span><span>PAYLOAD</span><span>CRC</span></div>
         <div class="feed mono" id="feed"></div>
       </div>
       <div class="panel tdma-panel">
-        <div class="ph mono">TDMA FRAME · 2 s CYCLE <span class="state" id="slotNo">SLOT 00</span></div>
+        <div class="ph mono">TDMA FRAME Â· 2 s CYCLE <span class="state" id="slotNo">SLOT 00</span></div>
         <div class="slots" id="slots"></div>
         <div class="legend mono"><span><i class="s-stn"></i>Station</span><span><i class="s-loco"></i>Loco</span><span><i class="s-free"></i>Free</span></div>
       </div>
@@ -302,7 +302,7 @@
       <textarea name="message" rows="6" placeholder="Type your message here..." required></textarea>
       <input name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0" />
       <label class="check"><input type="checkbox" required /> I give permission to contact me at this email address.</label>
-      <button class="btn primary" type="submit" id="sendBtn">Send Message →</button>
+      <button class="btn primary" type="submit" id="sendBtn">Send Message â†’</button>
       <p class="mono tiny sent" id="sent"></p>
       <div class="qc" id="qc"></div>
     </form>
@@ -319,7 +319,7 @@
   </div>
   <h2 class="giant" id="giant"></h2>
   <div class="foot-row mono bottom">
-    <div>© <span data-k="year"></span> <span data-k="fullName"></span> | Built with HTML, CSS &amp; JS</div>
+    <div>Â© <span data-k="year"></span> <span data-k="fullName"></span> | Built with HTML, CSS &amp; JS</div>
     <div class="socials" id="socials"></div>
   </div>
 </footer>
@@ -327,7 +327,7 @@
 <!-- project / profile details -->
 <div class="modal" id="modal" aria-hidden="true">
   <div class="modal-card" role="dialog" aria-modal="true">
-    <button class="close" id="close" aria-label="Close">✕</button>
+    <button class="close" id="close" aria-label="Close">âœ•</button>
     <div id="modalBody"></div>
   </div>
 </div>
@@ -337,10 +337,10 @@
   <div class="intro-glow"></div>
   <div class="intro-stage" id="introStage"></div>
   <div class="intro-bar"><i id="introBar"></i></div>
-  <button class="intro-skip mono" id="introSkip">SKIP ›</button>
+  <button class="intro-skip mono" id="introSkip">SKIP â€º</button>
 </div>
 
-<script src="data.js?v=12"></script>
-<script src="script.js?v=12"></script>
+<script src="data.js?v=13"></script>
+<script src="script.js?v=13"></script>
 </body>
 </html>

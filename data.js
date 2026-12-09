@@ -79,6 +79,11 @@ window.PORTFOLIO = {
       title: "PINJ: KAVACH Packet Injector & Decoder",
       text: "A station and loco simulator that replaces track time: it simulates, injects, decodes and visualises KAVACH radio traffic in the lab.",
       tech: ["React", "Vite", "FastAPI", "Python", "C", "WebSocket", "Serial / UDP", "MySQL 8"],
+      shots: [
+        { src: "assets/projects/pinj-home.webp", caption: "Home: the station, the loco and the radio tower, with the KAVACH packets they exchange" },
+        { src: "assets/projects/pinj-decode.webp", caption: "A C.4.6 Access Request decoded field by field: raw bits, values and a passing CRC-32" },
+        { src: "assets/projects/pinj-svksim.webp", caption: "SVK SIM: load the APD, MA and RFID tables and a storyboard, then transmit as the station" },
+      ],
       points: [
         "Tests stationary and onboard KAVACH in the lab by playing the station or the loco: signal aspects, speed restrictions, LC gates, SoS, modes and braking.",
         "Encodes RDSO packets C.4.2–C.4.6 from Excel/CSV storyboards and transmits one frame per 2-second slot over the Guardian radio modem, UDP/HTTP or SIM loopback.",
@@ -91,7 +96,6 @@ window.PORTFOLIO = {
       ],
     },
     {
-      featured: true,
       category: "Real-Time Platform",
       title: "DecodeX: KAVACH Signal Intelligence",
       text: "A full-stack, real-time platform that decodes safety-critical KAVACH radio packets at the bit level, compliant with RDSO/SPN/196/2020.",
@@ -127,6 +131,7 @@ window.PORTFOLIO = {
       ],
     },
     {
+      featured: true,
       category: "VDU Test Panel",
       title: "RAILVEX VDU: Live Station Panel",
       text: "A station master's VDU for the test bench: set routes from the Table of Control, show signal aspects, throw points and drive the bench relays.",
@@ -145,6 +150,7 @@ window.PORTFOLIO = {
       ],
     },
     {
+      featured: true,
       category: "3D Simulator",
       title: "KAVACH Sentinel: 3D Simulator & ATI Engine",
       text: "A 3D simulator for KAVACH on-board installation and loco crew training, built on real station-yard data.",
@@ -161,6 +167,7 @@ window.PORTFOLIO = {
       ],
     },
     {
+      featured: true,
       category: "Spec Q&A",
       title: "KAVACH Spec Finder",
       text: "An offline specification Q&A tool that gives instant answers from the SRS, FRS and Annexures A1–P.",
@@ -176,6 +183,7 @@ window.PORTFOLIO = {
       ],
     },
     {
+      featured: true,
       category: "Desktop Tool",
       title: "PINJ Decoder",
       text: "An offline desktop decoder for KAVACH radio packets (Annexure-C) and RFID tags (Annexure-D).",
@@ -219,6 +227,7 @@ window.PORTFOLIO = {
       ],
     },
     {
+      featured: true,
       category: "Training Simulator",
       title: "Brake Pressure Simulator",
       text: "An offline learning tool for an electric loco and air-braked train: BP, BC, MR and FP pressures, with KAVACH service and emergency braking.",

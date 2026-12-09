@@ -970,3 +970,11 @@ body.ready .name span{animation:letter 1.1s var(--ease) forwards,shine 9s ease-i
   .qc>div{margin-left:0}
 }
 @media (prefers-reduced-motion:reduce){.h-track i,.roots::after{display:none}}
+
+/* featured cards v2: the dashboard screenshot gets the larger half, sides alternate */
+@media (min-width:1101px){
+  .proj.featured:has(.p-shot.side){grid-template-columns:.82fr 1.18fr;gap:38px;padding:26px 26px 26px 34px}
+  .proj.featured:has(.p-shot.side):nth-child(even){grid-template-columns:1.18fr .82fr;padding:26px 34px 26px 26px}
+  .proj.featured:nth-child(even) > .p-shot.side{order:-1}
+  .proj.featured .p-shot.side{aspect-ratio:16/10}
+}
