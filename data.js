@@ -81,8 +81,15 @@ window.PORTFOLIO = {
       tech: ["React", "Vite", "FastAPI", "Python", "C", "WebSocket", "Serial / UDP", "MySQL 8"],
       shots: [
         { src: "assets/projects/pinj-home.webp", caption: "Home: the station, the loco and the radio tower, with the KAVACH packets they exchange" },
+        { src: "assets/projects/pinj-live-dmi.webp", caption: "LIVE DMI: the loco's speed, target distance, movement authority and signal, drawn from the live packets" },
+        { src: "assets/projects/pinj-live-profile.webp", caption: "LIVE TRACK PROFILE: four locos on the same 10 km line with speed limits, LC gates, turnouts and RFID tags" },
+        { src: "assets/projects/pinj-svk-scene.webp", caption: "SVK SIM: the station transmitting C.4.2 MA / SSP while the loco reports its position" },
+        { src: "assets/projects/pinj-svk-track.webp", caption: "SVK SIM track profile: speed steps, restrictions, radio holes and powerless sections from the APD" },
         { src: "assets/projects/pinj-decode.webp", caption: "A C.4.6 Access Request decoded field by field: raw bits, values and a passing CRC-32" },
-        { src: "assets/projects/pinj-svksim.webp", caption: "SVK SIM: load the APD, MA and RFID tables and a storyboard, then transmit as the station" },
+        { src: "assets/projects/pinj-dmi-sim.webp", caption: "DMI SIM: set any Annexure-B region by hand and see it on the LP-OCIP screen" },
+        { src: "assets/projects/pinj-log-replay.webp", caption: "Log replay: a recorded SVK SIM test played back packet by packet" },
+        { src: "assets/projects/pinj-signin.webp", caption: "Sign-in: one isolated test bench per user on the LAN" },
+        { src: "assets/projects/pinj-monitor.webp", caption: "Server monitor: every tester's activity live, with sign-ins, uploads, decodes and transmits (demo data: names and IPs are dummy values)" },
       ],
       points: [
         "Tests stationary and onboard KAVACH in the lab by playing the station or the loco: signal aspects, speed restrictions, LC gates, SoS, modes and braking.",
