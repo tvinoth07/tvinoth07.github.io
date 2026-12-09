@@ -389,7 +389,12 @@ window.PORTFOLIO = {
     // Google emails you each one (Responses tab → ⋮ → "Get email notifications for new responses").
     //   action  = the form's ".../formResponse" address
     //   name / email / message = the "entry.NNNN" id of each of the three questions
-    googleForm: { action: "", name: "", email: "", message: "" },
+    googleForm: {
+      action: "https://docs.google.com/forms/d/e/1FAIpQLScGXMK4cmQjoy0HQemuVcnixmFUhpopa4HZaugTzvORiQn9bg/formResponse",
+      name: "entry.1517648892",
+      email: "entry.2055643768",
+      message: "entry.819993911",
+    },
     // Option 2: Web3Forms (https://web3forms.com, free access key by email). Used only when no Google Form is set.
     web3formsKey: "",
     phone: "",            // add "+91 ..." if you want it shown publicly
