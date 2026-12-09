@@ -354,7 +354,7 @@
   const achIc = (a) => (ACH_IC.find(([re]) => re.test(a.title + " " + a.text)) || [0, '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>'])[1];
   $("#ach").innerHTML = D.achievements.map((a, i) => `<div class="reveal" ${st(i)}><span class="ai">${ico(achIc(a))}</span><b>${esc(a.title)}</b><p>${esc(a.text)}</p></div>`).join("");
 
-  $("#giant").innerHTML = D.shortName.toUpperCase().split("").map((ch) => `<span>${esc(ch)}</span>`).join("");
+  $("#giant").innerHTML = (D.fullName || D.shortName).toUpperCase().split("").map((ch) => ch === " " ? '<span class="sp">&nbsp;</span>' : `<span>${esc(ch)}</span>`).join("");
   const c = D.contact;
   const links = [
     c.email && `<a href="mailto:${esc(c.email)}">✉ ${esc(c.email)}</a>`,
@@ -577,7 +577,7 @@
       const h = $(".box h3", t), y = $(".tl-date b", t);
       setTimeout(() => { if (h) scramble(h, 700); if (y) scramble(y, 900); }, 200);
     } else if (t.id === "giant") {
-      $$("span", t).forEach((s, i) => {
+      $$("span:not(.sp)", t).forEach((s, i) => {
         const ch = s.textContent;
         s.style.setProperty("--i", i);
         if (still) return;

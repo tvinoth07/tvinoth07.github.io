@@ -1172,7 +1172,8 @@ body.ready .name span{animation:letter 1.1s var(--ease) forwards,shine 9s ease-i
 .fh-track i{font-style:normal;color:var(--a2)}
 .fh-tick:hover .fh-track{animation-play-state:paused}
 @keyframes ftick{to{transform:translateX(-50%)}}
-.foot .giant{margin:56px 0 40px}
+.foot .giant{margin:56px 0 40px;font-size:clamp(2.6rem,12vw,13rem);white-space:nowrap}
+.giant span.sp{width:.28em}
 .giant span{background-image:linear-gradient(105deg,transparent 42%,rgba(var(--rgb),.95) 50%,transparent 58%),linear-gradient(180deg,#fff 10%,#cfcfd6 55%,#6b6b76);
   background-size:320% 100%,100% 100%;background-position:160% 0,0 0;background-repeat:no-repeat}
 .giant.lit span{animation:giantscan 6s ease-in-out infinite;animation-delay:calc(1.2s + var(--i,0) * .12s)}
