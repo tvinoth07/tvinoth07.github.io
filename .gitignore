@@ -11,3 +11,5 @@ assets/me.png
 _shot_tmp.html
 # source photos stay local (only the .webp files are published)
 assets/*.png
+# helper scripts (e.g. the Google Form email script) stay local, not on the website
+tools/
