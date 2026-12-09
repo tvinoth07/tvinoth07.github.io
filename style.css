@@ -1118,3 +1118,83 @@ body.ready .name span{animation:letter 1.1s var(--ease) forwards,shine 9s ease-i
   .fx-cover{display:none}
   .proj.featured .p-shot.side{transform:none}
 }
+
+/* ==========================================================
+   FOOTER — open layout: headline, big email, rotating badge,
+   status ticker, scanning name. No boxes.
+   ========================================================== */
+.foot{padding-top:120px}
+.ghost-word{background:linear-gradient(180deg,transparent 44%,rgba(var(--rgb),.16) 50%,transparent 56%) 0 0/100% 320% no-repeat;-webkit-background-clip:text;background-clip:text;animation:ghostscan 7s linear infinite}
+@keyframes ghostscan{from{background-position:0 100%}to{background-position:0 0}}
+.fh{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;gap:40px}
+.fh-kick{display:inline-flex;align-items:center;gap:10px;font-size:.72rem;color:var(--green);text-transform:uppercase}
+.fh-kick i{position:relative;width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+.fh-kick i::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid var(--green);animation:fping 1.8s ease-out infinite}
+@keyframes fping{from{transform:scale(.5);opacity:.9}to{transform:scale(1.8);opacity:0}}
+.fh-title{margin:18px 0 26px;font-size:clamp(2.2rem,5vw,4.4rem);font-weight:800;letter-spacing:-.04em;line-height:1.02;max-width:14ch}
+.fh-title em{font-style:normal;background:linear-gradient(90deg,var(--a),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.fh-title{clip-path:inset(0 100% 0 0);transition:clip-path 1.1s var(--ease2)}
+.fh.on .fh-title{clip-path:inset(0 0 0 0)}
+.fh-mail{position:relative;display:inline-flex;align-items:center;gap:14px;font-size:clamp(1.1rem,2.4vw,2rem);font-weight:600;letter-spacing:-.01em;color:var(--text);text-decoration:none;padding-bottom:8px}
+.fh-mail::before,.fh-mail::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;border-radius:2px}
+.fh-mail::before{background:var(--line)}
+.fh-mail::after{background:linear-gradient(90deg,var(--a),var(--a2));transform:scaleX(.18);transform-origin:0;transition:transform .7s var(--ease);box-shadow:0 0 12px rgba(var(--rgb),.6)}
+.fh-mail:hover::after{transform:scaleX(1)}
+.fh-mail b{display:inline-grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;background:var(--a);color:#fff;font-size:.7em;transition:transform .5s var(--ease)}
+.fh-mail:hover b{transform:rotate(45deg) scale(1.1)}
+.fh-links{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:26px;font-size:.74rem}
+.fh-links a{color:var(--muted);text-decoration:none;transition:color .3s}
+.fh-links a b{display:inline-block;color:var(--a2);transition:transform .35s var(--ease)}
+.fh-links a:hover{color:var(--text)}
+.fh-links a:hover b{transform:translate(3px,-2px)}
+.fh-badge{position:relative;display:grid;place-items:center;width:230px;height:230px;border-radius:50%;text-decoration:none;color:var(--text)}
+.fh-badge svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;animation:ldspin 22s linear infinite}
+.fh-badge text{font:600 12.5px var(--mono);letter-spacing:.22em;fill:var(--muted)}
+.fh-badge:hover svg{animation-duration:7s}
+.fh-badge:hover text{fill:var(--text)}
+.fh-badge::before,.fh-badge::after{content:"";position:absolute;inset:58px;border-radius:50%;border:1px solid rgba(var(--rgb),.5);animation:ldping 2.6s var(--ease) infinite;opacity:0;pointer-events:none}
+.fh-badge::after{animation-delay:1.3s}
+.fh-core{position:relative;display:grid;place-items:center;align-content:center;gap:2px;width:112px;height:112px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,var(--a2),var(--a) 60%);color:#fff;box-shadow:0 18px 40px -12px rgba(var(--rgb),.9),0 0 0 8px rgba(var(--rgb),.08);
+  transition:transform .6s var(--ease),box-shadow .6s}
+.fh-core b{font-size:1rem;font-weight:800}
+.fh-core i{font-style:normal;font-size:1.1rem;transition:transform .5s var(--ease)}
+.fh-badge:hover .fh-core{transform:scale(1.08)}
+.fh-badge:hover .fh-core i{transform:rotate(45deg)}
+.fh-tick{position:relative;margin-top:70px;padding:16px 0;overflow:hidden;font-size:.74rem;color:var(--muted);text-transform:uppercase;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.fh-tick::before,.fh-tick::after{content:"";position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(var(--rgb),.45),transparent)}
+.fh-tick::before{top:0}.fh-tick::after{bottom:0}
+.fh-track{display:flex;width:max-content;animation:ftick 38s linear infinite}
+.fh-track>div{display:flex;align-items:center;white-space:nowrap}
+.fh-track span{padding:0 22px}
+.fh-track span.on{color:var(--green)}
+.fh-track i{font-style:normal;color:var(--a2)}
+.fh-tick:hover .fh-track{animation-play-state:paused}
+@keyframes ftick{to{transform:translateX(-50%)}}
+.foot .giant{margin:56px 0 40px}
+.giant span{background-image:linear-gradient(105deg,transparent 42%,rgba(var(--rgb),.95) 50%,transparent 58%),linear-gradient(180deg,#fff 10%,#cfcfd6 55%,#6b6b76);
+  background-size:320% 100%,100% 100%;background-position:160% 0,0 0;background-repeat:no-repeat}
+.giant.lit span{animation:giantscan 6s ease-in-out infinite;animation-delay:calc(1.2s + var(--i,0) * .12s)}
+@keyframes giantscan{0%{background-position:160% 0,0 0}35%,100%{background-position:-60% 0,0 0}}
+[data-theme=light] .giant span{background-image:linear-gradient(105deg,transparent 42%,rgba(var(--rgb),.95) 50%,transparent 58%),linear-gradient(180deg,var(--ink) 10%,#4a4a55 55%,#a3a3ac)}
+.foot .bottom{grid-template-columns:1fr auto 1fr;align-items:center}
+.fclock{display:flex;align-items:center;gap:8px;color:var(--muted)}
+.fclock i{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:blink 2s steps(2) infinite}
+.fclock b{color:var(--text);font-weight:500;font-variant-numeric:tabular-nums}
+@keyframes blink{50%{opacity:.25}}
+.fend{display:flex;justify-content:flex-end}
+.foot-row a.ftop{color:var(--muted);text-decoration:none;transition:color .3s}
+.foot-row a.ftop:hover{color:var(--a2)}
+@media (max-width:860px){
+  .foot{padding-top:90px}
+  .fh{grid-template-columns:1fr;gap:34px}
+  .fh-badge{width:180px;height:180px;justify-self:center}
+  .fh-badge::before,.fh-badge::after{inset:46px}
+  .fh-core{width:90px;height:90px}
+  .fh-tick{margin-top:50px}
+  .foot .giant{margin:40px 0 30px}
+  .foot .bottom{grid-template-columns:1fr;gap:10px}
+  .fend{justify-content:flex-start}
+}
+@media (prefers-reduced-motion:reduce){.ghost-word,.fh-kick i::after,.fh-badge svg,.fh-badge::before,.fh-badge::after,.fh-track,.fclock i,.giant.lit span{animation:none}.fh-title{clip-path:none;transition:none}}

@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=16" />
+<link rel="stylesheet" href="style.css?v=18" />
 <script>try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
 </head>
 <body class="loading">
@@ -339,16 +339,28 @@ for(var i=0;i<T.length;i++)o+=(i<r||T[i]===" ")?T[i]:G[Math.random()*G.length|0]
 </main>
 
 <footer class="foot">
-  <div class="ghost-word">CONTACT</div>
-  <div class="foot-row mono">
-    <div><b>// Focus</b><br />KAVACH / TCAS Testing<br />Railway Safety Tools<br />AI-Assisted Engineering</div>
-    <div class="c"><b>// Status</b><br /><span class="green">Open to Opportunities</span><br /><a href="#projects">View Work</a></div>
-    <div class="r"><b>// Region</b><br /><span data-k="location"></span><br /><span data-k="languages"></span></div>
+  <div class="ghost-word" aria-hidden="true">CONTACT</div>
+  <div class="fh">
+    <div class="fh-l">
+      <span class="fh-kick mono"><i></i>Open to opportunities</span>
+      <h3 class="fh-title">Let's build safer railways, <em>together.</em></h3>
+      <a class="fh-mail" id="fMail" href="#contact"><span></span><b aria-hidden="true">&#8599;</b></a>
+      <div class="fh-links mono" id="fLinks"></div>
+    </div>
+    <a class="fh-badge" href="#contact" aria-label="Go to the contact form">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <defs><path id="fhCirc" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs>
+        <text><textPath href="#fhCirc">LET'S TALK &#10022; OPEN TO WORK &#10022; KAVACH / TCAS &#10022; </textPath></text>
+      </svg>
+      <span class="fh-core"><b>Say hi</b><i aria-hidden="true">&#8599;</i></span>
+    </a>
   </div>
+  <div class="fh-tick mono" aria-hidden="true"><div class="fh-track" id="fTrack"></div></div>
   <h2 class="giant" id="giant"></h2>
   <div class="foot-row mono bottom">
-    <div>© <span data-k="year"></span> <span data-k="fullName"></span></div>
-    <div class="socials" id="socials"></div>
+    <div>&copy; <span data-k="year"></span> <span data-k="fullName"></span></div>
+    <div class="fclock"><i></i><b id="fClock">--:--:--</b> IST &middot; <span data-k="location"></span></div>
+    <div class="fend"><a class="ftop" href="#home">Back to top &uarr;</a></div>
   </div>
 </footer>
 
@@ -368,7 +380,7 @@ for(var i=0;i<T.length;i++)o+=(i<r||T[i]===" ")?T[i]:G[Math.random()*G.length|0]
   <button class="intro-skip mono" id="introSkip">SKIP ›</button>
 </div>
 
-<script src="data.js?v=16"></script>
-<script src="script.js?v=16"></script>
+<script src="data.js?v=18"></script>
+<script src="script.js?v=18"></script>
 </body>
 </html>

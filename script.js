@@ -363,7 +363,7 @@
     c.github && `<a href="${esc(c.github)}" target="_blank" rel="noopener">⌥ GitHub ↗</a>`,
   ].filter(Boolean);
   $("#direct").innerHTML = links.join("") + `<span>📍 ${esc(D.location)}</span>`;
-  $("#socials").innerHTML = links.join("");
+  if ($("#socials")) $("#socials").innerHTML = links.join("");
   $("#qc").innerHTML = `<span class="mono">OR REACH ME DIRECTLY</span><div>
     ${c.email ? `<a class="qb" href="mailto:${esc(c.email)}">${ico('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/>')}Email</a>` : ""}
     ${c.linkedin ? `<a class="qb" href="${esc(c.linkedin)}" target="_blank" rel="noopener">${ico('<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10v6M8 7.5v.01M12 16v-6M12 12.5a2.5 2.5 0 0 1 5 0V16"/>')}LinkedIn</a>` : ""}
@@ -529,6 +529,28 @@
   $$(".root, .proj.featured .p-shot.side, .pj-vis.shot").forEach((el) => el.insertAdjacentHTML("beforeend", '<i class="fx-scan" aria-hidden="true"></i>'));
   $$(".root").forEach((el) => el.insertAdjacentHTML("beforeend", '<i class="fx-cover" aria-hidden="true"></i>'));
   $$(".cert, .ach > div").forEach((el) => el.insertAdjacentHTML("beforeend", '<i class="fx-sheen" aria-hidden="true"></i>'));
+  // footer: big email link, text links, status ticker and a live IST clock
+  {
+    const c = D.contact || {}, mail = $("#fMail");
+    if (mail && c.email) { mail.href = "mailto:" + c.email; $("span", mail).textContent = c.email; }
+    else if (mail) $("span", mail).textContent = "Send a message";
+    const fl = [
+      c.linkedin && `<a href="${esc(c.linkedin)}" target="_blank" rel="noopener">LinkedIn <b>&#8599;</b></a>`,
+      c.github && `<a href="${esc(c.github)}" target="_blank" rel="noopener">GitHub <b>&#8599;</b></a>`,
+      `<a href="#projects">View work <b>&rarr;</b></a>`,
+      `<a href="#contact">Contact form <b>&rarr;</b></a>`,
+    ].filter(Boolean);
+    if ($("#fLinks")) $("#fLinks").innerHTML = fl.join("");
+    const items = ["Open to opportunities", "KAVACH / TCAS testing", "Railway safety tools", "AI-assisted engineering", D.location, D.languages].filter(Boolean);
+    const run = items.map((t, i) => `<span${i ? "" : ' class="on"'}>${esc(t)}</span>`).join('<i>&#10022;</i>') + "<i>&#10022;</i>";
+    if ($("#fTrack")) $("#fTrack").innerHTML = `<div>${run}</div><div>${run}</div>`;
+  }
+  const fClock = $("#fClock");
+  if (fClock) {
+    const fmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
+    const tick = () => { fClock.textContent = fmt.format(new Date()); };
+    tick(); setInterval(tick, 1000);
+  }
   $$(".sk-card").forEach((c) => $$(".sk-chips span", c).forEach((s, j) => s.style.setProperty("--j", j)));
   const typeLines = (el, lines) => {
     if (still) return void (el.innerHTML = lines.map((l) => `<span>${esc(l)}</span>`).join(""));
@@ -554,12 +576,26 @@
     } else if (t.matches(".tl-item")) {
       const h = $(".box h3", t), y = $(".tl-date b", t);
       setTimeout(() => { if (h) scramble(h, 700); if (y) scramble(y, 900); }, 200);
+    } else if (t.id === "giant") {
+      $$("span", t).forEach((s, i) => {
+        const ch = s.textContent;
+        s.style.setProperty("--i", i);
+        if (still) return;
+        let n = 6 + i * 2;
+        const flick = () => { s.textContent = n-- > 0 ? GLYPHS[(Math.random() * 36) | 0] : ch; if (n >= 0) setTimeout(flick, 55); };
+        flick();
+      });
+      t.classList.add("lit");
+    } else if (t.matches(".fh")) {
+      t.classList.add("on");
     } else if (t.id === "txTerm") {
       typeLines(t, ["> opening secure channel ...", "> route  portfolio -> inbox", "> link ready \u2713"]);
     }
   }), { threshold: 0.35 });
   $$(".head.board, .tl-item").forEach((el) => fxIO.observe(el));
   if ($("#txTerm")) fxIO.observe($("#txTerm"));
+  if ($("#giant")) fxIO.observe($("#giant"));
+  if ($(".fh")) fxIO.observe($(".fh"));
 
   // the big screenshots tilt toward you and settle flat as they reach the middle of the screen
   const shots3d = $$(".proj.featured .p-shot.side");
