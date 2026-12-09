@@ -500,6 +500,86 @@
   addEventListener("resize", onScroll);
   onScroll();
 
+  /* ==========================================================
+     TECH FX — decode-in headings, scan lines, holo sheen,
+     terminal typing and scroll-linked 3D on the screenshots.
+     Everything falls back to the plain text when motion is reduced.
+     ========================================================== */
+  const GLYPHS = "ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#$%&*<>/=+";
+  const scramble = (el, dur = 650) => {
+    const final = el.dataset.fx ?? (el.dataset.fx = el.textContent);
+    if (still) return void (el.textContent = final);
+    const t0 = performance.now(), n = final.length;
+    const f = (t) => {
+      const k = Math.min(1, (t - t0) / dur);
+      let out = "";
+      for (let i = 0; i < n; i++) out += final[i] === " " || i < k * n ? final[i] : GLYPHS[(Math.random() * GLYPHS.length) | 0];
+      el.textContent = k < 1 ? out : final;
+      if (k < 1) requestAnimationFrame(f);
+    };
+    requestAnimationFrame(f);
+  };
+  const countTo = (el, n, dur = 600) => {
+    if (still) return void (el.textContent = pad(n));
+    const t0 = performance.now();
+    const f = (t) => { const k = Math.min(1, (t - t0) / dur); el.textContent = pad(Math.round(n * k)); if (k < 1) requestAnimationFrame(f); };
+    requestAnimationFrame(f);
+  };
+  // scan lines and sheens live in their own elements so they never fight the cards' hover glow
+  $$(".root, .proj.featured .p-shot.side, .pj-vis.shot").forEach((el) => el.insertAdjacentHTML("beforeend", '<i class="fx-scan" aria-hidden="true"></i>'));
+  $$(".root").forEach((el) => el.insertAdjacentHTML("beforeend", '<i class="fx-cover" aria-hidden="true"></i>'));
+  $$(".cert, .ach > div").forEach((el) => el.insertAdjacentHTML("beforeend", '<i class="fx-sheen" aria-hidden="true"></i>'));
+  $$(".sk-card").forEach((c) => $$(".sk-chips span", c).forEach((s, j) => s.style.setProperty("--j", j)));
+  const typeLines = (el, lines) => {
+    if (still) return void (el.innerHTML = lines.map((l) => `<span>${esc(l)}</span>`).join(""));
+    let li = 0, ci = 0;
+    el.innerHTML = "<span></span>";
+    const step = () => {
+      const span = el.lastElementChild, line = lines[li];
+      span.textContent = line.slice(0, ++ci);
+      if (ci < line.length) return setTimeout(step, 22);
+      if (++li < lines.length) { ci = 0; el.insertAdjacentHTML("beforeend", "<span></span>"); setTimeout(step, 260); }
+      else el.classList.add("done");
+    };
+    setTimeout(step, 350);
+  };
+  const fxIO = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    const t = e.target;
+    fxIO.unobserve(t);
+    if (t.matches(".head.board")) {
+      const num = $(".h-num", t);
+      if (num) countTo(num, parseInt(num.textContent, 10) || 0);
+      $$(".split .w>i", t).forEach((w, i) => setTimeout(() => scramble(w, 520), 120 + i * 90));
+    } else if (t.matches(".tl-item")) {
+      const h = $(".box h3", t), y = $(".tl-date b", t);
+      setTimeout(() => { if (h) scramble(h, 700); if (y) scramble(y, 900); }, 200);
+    } else if (t.id === "txTerm") {
+      typeLines(t, ["> opening secure channel ...", "> route  portfolio -> inbox", "> link ready \u2713"]);
+    }
+  }), { threshold: 0.35 });
+  $$(".head.board, .tl-item").forEach((el) => fxIO.observe(el));
+  if ($("#txTerm")) fxIO.observe($("#txTerm"));
+
+  // the big screenshots tilt toward you and settle flat as they reach the middle of the screen
+  const shots3d = $$(".proj.featured .p-shot.side");
+  let fxRaf = 0;
+  const shotTilt = () => {
+    fxRaf = 0;
+    if (still || innerWidth < 1101) return;
+    const vh = innerHeight;
+    shots3d.forEach((s) => {
+      const b = s.getBoundingClientRect();
+      if (b.bottom < -100 || b.top > vh + 100) return;
+      const p = clamp((b.top + b.height / 2 - vh / 2) / vh, -1, 1);
+      s.style.setProperty("--tx", (p * 9).toFixed(2) + "deg");
+      s.style.setProperty("--py", (p * -26).toFixed(1) + "px");
+    });
+  };
+  addEventListener("scroll", () => { if (!fxRaf) fxRaf = requestAnimationFrame(shotTilt); }, { passive: true });
+  addEventListener("resize", shotTilt);
+  shotTilt();
+
   /* ---------- reveal on view + number count-up ---------- */
   const countUp = (el) => {
     const raw = el.dataset.count, m = raw.match(/^([\d.]+)(.*)$/);
@@ -522,6 +602,12 @@
 
   /* ---------- hover glow + 3D tilt ---------- */
   document.addEventListener("pointermove", (e) => {
+    const sk = e.target.closest(".sk-card");
+    if (sk && !still) {
+      const r = sk.getBoundingClientRect();
+      sk.style.setProperty("--ry", ((e.clientX - r.left) / r.width - 0.5) * 10 + "deg");
+      sk.style.setProperty("--rx", -((e.clientY - r.top) / r.height - 0.5) * 8 + "deg");
+    }
     const card = e.target.closest(".root,.proj,.cert");
     if (!card) return;
     const b = card.getBoundingClientRect();
