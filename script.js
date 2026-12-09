@@ -363,7 +363,16 @@
   /* ---------- scroll-linked effects ---------- */
   const nav = $("#nav"), stage = $("#stage"), heroLeft = $("#heroLeft"), progress = $("#progress");
   const tl = $("#timeline"), lineFill = $("#lineFill");
-  let lastY = scrollY;
+  let lastY = scrollY, navActive = "";
+  const ind = $("#navInd");
+  const moveInd = () => {
+    const a = $(".links a.on");
+    if (!ind) return;
+    if (!a || !a.offsetWidth) { ind.style.opacity = 0; return; }
+    ind.style.opacity = 1; ind.style.width = a.offsetWidth + "px"; ind.style.transform = `translateX(${a.offsetLeft}px)`;
+  };
+  addEventListener("resize", moveInd);
+  document.fonts?.ready.then(moveInd);
   function onScroll() {
     const y = scrollY, vh = innerHeight;
     nav.classList.toggle("solid", y > 40);
@@ -384,6 +393,7 @@
     let active = "home";
     sections.forEach((s) => { if (s.getBoundingClientRect().top < vh * 0.45) active = s.id; });
     $$(".links a,.dots a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + active));
+    if (active !== navActive) { navActive = active; moveInd(); }
   }
   addEventListener("scroll", onScroll, { passive: true });
   addEventListener("resize", onScroll);
@@ -762,6 +772,95 @@
       on = e.isIntersecting;
       if (on && !running) { running = true; requestAnimationFrame(frame); }
     }).observe(track);
+  })();
+
+  /* ---------- page background: a top-view track plan with signals and running trains (illustrative) ---------- */
+  (() => {
+    const host = $("#trackbg");
+    if (!host) return;
+    const NS = "http://www.w3.org/2000/svg";
+    const mk = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+    let seed = 11;
+    const R = () => (seed = (seed * 16807) % 2147483647) / 2147483647;   // seeded: the same plan on every visit
+    const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("run", e.isIntersecting)), { rootMargin: "300px 0px" });
+    const GAP = 24, RAIL = 2.6, LAMP = ["#ff3b3b", "#fbbf24", "#34d399"];
+    const bz = (p, t) => { const u = 1 - t; return { x: u * u * u * p[0].x + 3 * u * u * t * p[1].x + 3 * u * t * t * p[2].x + t * t * t * p[3].x, y: u * u * u * p[0].y + 3 * u * u * t * p[1].y + 3 * u * t * t * p[2].y + t * t * t * p[3].y }; };
+    const atX = (p, x) => { let lo = 0, hi = 1; for (let i = 0; i < 22; i++) { const m = (lo + hi) / 2; if (bz(p, m).x < x) lo = m; else hi = m; } return bz(p, lo); };
+    const f = (v) => v.toFixed(1);
+    const dOf = (p) => `M${f(p[0].x)} ${f(p[0].y)}C${p.slice(1).map((q) => f(q.x) + " " + f(q.y)).join(" ")}`;
+    const track = (g, d, hot) => {
+      const t = mk("g", hot ? { class: "tb-hot" } : {}, g);
+      mk("path", { d, class: "tb-sl" }, t);
+      mk("path", { d, class: "tb-rail", transform: `translate(0 ${-RAIL})` }, t);
+      mk("path", { d, class: "tb-rail", transform: `translate(0 ${RAIL})` }, t);
+    };
+    const curve = (s, e) => `M${f(s.x)} ${f(s.y)}C${f(s.x + (e.x - s.x) * 0.5)} ${f(s.y)} ${f(e.x - (e.x - s.x) * 0.5)} ${f(e.y)} ${f(e.x)} ${f(e.y)}`;
+    const signal = (g, x, y) => {
+      const s = mk("g", { class: "tb-sig", transform: `translate(${f(x)} ${f(y)}) scale(1.3)` }, g);
+      mk("rect", { x: -3.6, y: -10.5, width: 7.2, height: 21, rx: 3.6 }, s);
+      const lit = Math.floor(R() * 3);
+      LAMP.forEach((c, k) => mk("circle", { cx: 0, cy: -5.4 + k * 5.4, r: 1.9, fill: c, style: `color:${c}`, class: k === lit ? "on" : "" }, s));
+    };
+    const runner = (g, d) => {
+      const st = `--d:${(11 + R() * 12).toFixed(1)}s;--dl:${(-R() * 20).toFixed(1)}s${R() < 0.5 ? ";animation-direction:reverse" : ""}`;
+      mk("path", { d, class: "tb-run glow", pathLength: 1000, "stroke-dasharray": "60 3000", style: st }, g);
+      mk("path", { d, class: "tb-run", pathLength: 1000, "stroke-dasharray": "60 3000", style: st }, g);
+    };
+    const corridor = (svg, W, h, i, far) => {
+      const g = mk("g", far ? { class: "tb-far" } : {}, svg);
+      const n = far ? 2 + Math.floor(R() * 2) : 3 + Math.floor(R() * 3);
+      const a = h * (0.12 + R() * 0.28), b = a + (0.15 + R() * 0.35) * h * (i % 2 ? 1 : -0.6);
+      const ya = i % 2 ? a : Math.max(h * 0.1, b), yb = i % 2 ? b : a + h * 0.25;
+      const k1 = 0.22 + R() * 0.2, k2 = 0.55 + R() * 0.2;
+      const base = [{ x: -60, y: ya }, { x: W * k1, y: ya }, { x: W * k2, y: yb }, { x: W + 60, y: yb }];
+      const hot = Math.floor(R() * n), P = [];
+      for (let k = 0; k < n; k++) { const p = base.map((q) => ({ x: q.x, y: q.y + k * GAP })); P.push(p); track(g, dOf(p), k === hot); }
+      // crossovers between neighbouring tracks
+      for (let k = 0; k < n - 1; k++) {
+        for (let j = 0, c = 1 + Math.floor(R() * 2); j < c; j++) {
+          const x = W * (0.06 + R() * 0.82), dir = R() < 0.5 ? 1 : -1;
+          track(g, curve(atX(P[k], x), atX(P[k + 1], x + dir * 120)));
+        }
+      }
+      // a line branching off the outer track
+      if (R() < 0.75) {
+        const s = atX(P[n - 1], W * (0.12 + R() * 0.6)), dx = (R() < 0.5 ? 1 : -1) * (180 + R() * 220);
+        const p = [s, { x: s.x + dx * 0.9, y: s.y }, { x: s.x + dx * 1.3, y: s.y + h * 0.25 }, { x: s.x + dx * 1.2 + (R() - 0.5) * 300, y: h + 40 }];
+        track(g, dOf(p));
+        if (R() < 0.6) runner(g, dOf(p));
+      }
+      // signals beside the tracks
+      for (let j = 0, c = 2 + Math.floor(R() * 2); j < c; j++) {
+        const top = R() < 0.6, x = W * (0.05 + R() * 0.9), q = atX(top ? P[0] : P[n - 1], x);
+        signal(g, x, q.y + (top ? -20 : 20));
+      }
+      // trains running along the corridor
+      runner(g, dOf(P[Math.floor(R() * n)]));
+      if (R() < 0.55) runner(g, dOf(P[Math.floor(R() * n)]));
+    };
+    let lastW = 0, lastH = 0, tmr = 0;
+    const build = () => {
+      const start = $(".explore"), foot = $(".foot");
+      if (!start || !foot) return;
+      const top = start.offsetTop - 40, H = foot.offsetTop + foot.offsetHeight, W = document.documentElement.clientWidth;
+      if (Math.abs(W - lastW) < 2 && Math.abs(H - lastH) < 150) return;
+      lastW = W; lastH = H; seed = 11;
+      io.disconnect();
+      while (host.firstChild) host.firstChild.remove();
+      const full = Math.max(0, H - top);
+      host.style.top = top + "px"; host.style.height = full + "px";
+      for (let y0 = 0, i = 0; y0 < full - 200; y0 += 1000, i++) {
+        const h = Math.min(1240, full - y0);
+        const svg = mk("svg", { width: W, height: h, viewBox: `0 0 ${W} ${h}` }, host);
+        svg.style.top = y0 + "px";
+        corridor(svg, W, h, i + 1, true);   // a fainter line crossing the other way
+        corridor(svg, W, h, i);
+        io.observe(svg);
+      }
+    };
+    const later = () => { clearTimeout(tmr); tmr = setTimeout(build, 250); };
+    new ResizeObserver(later).observe(document.body);
+    later();
   })();
 
   /* ---------- loader → reveal the hero ---------- */
