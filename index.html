@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=6" />
+<link rel="stylesheet" href="style.css?v=7" />
 <script>try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
 </head>
 <body class="loading">
@@ -85,6 +85,39 @@
 
   <div class="scroll-hint mono in-6"><span class="mouse"><i></i></span>SCROLL</div>
 </section>
+
+<!-- LIVE TRACK: one loco + rake running across, signals and RFID tags react to it (illustrative) -->
+<div class="railband" id="railband" aria-hidden="true">
+  <div class="rb-head mono"><span><i class="dot live"></i>// LIVE TRACK</span><span id="rbStat">KAVACH ON-BOARD · — km/h</span></div>
+  <div class="rb-track" id="rbTrack">
+    <div class="rb-train" id="rbTrain">
+      <div class="rb-beam"></div>
+      <svg viewBox="0 0 520 46" class="rb-svg">
+        <defs>
+          <g id="rbCoach">
+            <path class="rb-body" d="M2 9 Q2 7 4 7 H98 Q100 7 100 9 V35 Q100 37 98 37 H4 Q2 37 2 35 Z"/>
+            <rect class="rb-stripe" x="2" y="27" width="98" height="2.6"/>
+            <g class="rb-win"><rect x="10" y="13" width="12" height="8" rx="2"/><rect x="27" y="13" width="12" height="8" rx="2"/><rect x="44" y="13" width="12" height="8" rx="2"/><rect x="61" y="13" width="12" height="8" rx="2"/><rect x="78" y="13" width="12" height="8" rx="2"/></g>
+            <g class="rb-wheel"><circle cx="16" cy="40.5" r="4"/><circle cx="27" cy="40.5" r="4"/><circle cx="75" cy="40.5" r="4"/><circle cx="86" cy="40.5" r="4"/></g>
+          </g>
+        </defs>
+        <use href="#rbCoach" x="0"/><use href="#rbCoach" x="104"/><use href="#rbCoach" x="208"/>
+        <!-- electric loco, cab leading on the right -->
+        <g transform="translate(312 0)">
+          <path class="rb-panto" d="M70 7 L80 0.8 L94 0.8 L104 7 M76 0.8 H98"/>
+          <path class="rb-body" d="M2 9 Q2 7 4 7 H178 Q186 7 192 15 L201 29 Q203 33 202 35 Q201 37 198 37 H4 Q2 37 2 35 Z"/>
+          <path class="rb-glass" d="M176 11 H184 Q187 11 189 14 L195 23 H176 Z"/>
+          <rect class="rb-stripe" x="2" y="27" width="199" height="2.6"/>
+          <g class="rb-win"><rect x="14" y="13" width="20" height="8" rx="2"/><rect x="150" y="13" width="16" height="8" rx="2"/></g>
+          <path class="rb-grille" d="M48 13 V22 M54 13 V22 M60 13 V22 M114 13 V22 M120 13 V22 M126 13 V22"/>
+          <circle class="rb-lamp" cx="199" cy="31.5" r="2.2"/>
+          <g class="rb-wheel"><circle cx="24" cy="40.5" r="4.2"/><circle cx="36" cy="40.5" r="4.2"/><circle cx="48" cy="40.5" r="4.2"/><circle cx="146" cy="40.5" r="4.2"/><circle cx="158" cy="40.5" r="4.2"/><circle cx="170" cy="40.5" r="4.2"/></g>
+        </g>
+      </svg>
+    </div>
+    <div class="rb-rail"></div>
+  </div>
+</div>
 
 <!-- CONTINUE EXPLORING (below the full-screen hero) -->
 <div class="explore">
@@ -283,7 +316,7 @@
   <button class="intro-skip mono" id="introSkip">SKIP ›</button>
 </div>
 
-<script src="data.js?v=6"></script>
-<script src="script.js?v=6"></script>
+<script src="data.js?v=7"></script>
+<script src="script.js?v=7"></script>
 </body>
 </html>

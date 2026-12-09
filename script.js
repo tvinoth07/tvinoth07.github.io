@@ -707,6 +707,63 @@
   /* ---------- mobile menu ---------- */
   $("#burger").onclick = () => $("#links").classList.toggle("open");
 
+  /* ---------- live track: a loco and its rake run across; signals and RFID tags react (illustrative) ---------- */
+  (() => {
+    const track = $("#rbTrack"), train = $("#rbTrain"), stat = $("#rbStat");
+    if (!track || !train) return;
+    const SIG = [0.22, 0.5, 0.78], TAGS = 16;
+    const sigs = SIG.map((p, k) => {
+      const s = document.createElement("div"); s.className = "rb-sig"; s.style.left = p * 100 + "%";
+      s.innerHTML = `<i></i><small>S${k + 1}</small>`; track.appendChild(s); return s;
+    });
+    const tags = Array.from({ length: TAGS }, (_, k) => {
+      const t = document.createElement("i"); t.className = "rb-tag"; t.style.left = ((k + 0.5) / TAGS) * 100 + "%";
+      track.appendChild(t); return t;
+    });
+    let running = false, W = 0, L = 0, x = 0, kmh = 104, target = 104, on = false, last = 0, lastStat = -1e9, nextTarget = 0;
+    const size = () => { W = track.clientWidth; L = train.offsetWidth; };
+    size(); new ResizeObserver(size).observe(track);
+    x = W * 0.12;
+    const NAME = { g: "GREEN", y: "YELLOW", r: "RED" };
+    const update = (t, prevFront) => {
+      train.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
+      const front = x + L, rear = x;
+      // signal k protects the block from itself to the next signal: train inside → red, inside the block after → yellow
+      const b = [...SIG.map((p) => p * W), W + L * 2, W + L * 4];
+      const occ = (lo, hi) => front > lo && rear < hi;
+      const asp = SIG.map((_, k) => (occ(b[k], b[k + 1]) ? "r" : k < SIG.length - 1 && occ(b[k + 1], b[k + 2]) ? "y" : "g"));
+      sigs.forEach((s, k) => { s.className = "rb-sig " + asp[k]; });
+      tags.forEach((tg) => {
+        const tx = (parseFloat(tg.style.left) / 100) * W;
+        if (prevFront < tx && front >= tx) { tg.classList.add("hit"); setTimeout(() => tg.classList.remove("hit"), 450); }
+      });
+      if (t - lastStat > 250) {
+        lastStat = t;
+        const n = SIG.findIndex((p) => p * W > front);
+        const nx = n < 0 ? "" : ` · NEXT S${n + 1} <span class="${asp[n]}">${NAME[asp[n]]}</span>`;
+        stat.innerHTML = `KAVACH ON-BOARD · <b>${Math.round(kmh)}</b> km/h${nx}`;
+      }
+    };
+    update(0, x + L);
+    if (still) return;
+    const frame = (t) => {
+      if (!on) { last = 0; running = false; return; }
+      const dt = Math.min(0.05, (t - (last || t)) / 1000); last = t;
+      if (!L) size();
+      if (t > nextTarget) { target = rnd(96, 118); nextTarget = t + rnd(2500, 5000); }
+      kmh += (target - kmh) * Math.min(1, dt * 0.8);
+      const prevFront = x + L;
+      x += kmh * clamp(W / 1500, 0.45, 1.1) * dt;
+      if (x > W + 30) x = -L - 60;   // the next run enters from the left
+      update(t, prevFront);
+      requestAnimationFrame(frame);
+    };
+    new IntersectionObserver(([e]) => {
+      on = e.isIntersecting;
+      if (on && !running) { running = true; requestAnimationFrame(frame); }
+    }).observe(track);
+  })();
+
   /* ---------- loader → reveal the hero ---------- */
   const started = performance.now();
   let isReady = false;
