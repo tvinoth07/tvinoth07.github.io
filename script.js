@@ -541,7 +541,7 @@
       `<a href="#contact">Contact form <b>&rarr;</b></a>`,
     ].filter(Boolean);
     if ($("#fLinks")) $("#fLinks").innerHTML = fl.join("");
-    const items = ["Open to opportunities", "KAVACH / TCAS testing", "Railway safety tools", "AI-assisted engineering", D.location, D.languages].filter(Boolean);
+    const items = ["Safety first, always", "KAVACH / TCAS testing", "Railway safety tools", "AI-assisted engineering", D.location, D.languages].filter(Boolean);
     const run = items.map((t, i) => `<span${i ? "" : ' class="on"'}>${esc(t)}</span>`).join('<i>&#10022;</i>') + "<i>&#10022;</i>";
     if ($("#fTrack")) $("#fTrack").innerHTML = `<div>${run}</div><div>${run}</div>`;
   }
