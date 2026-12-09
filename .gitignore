@@ -9,3 +9,5 @@ assets/me.png
 
 # Local screenshot helper
 _shot_tmp.html
+# source photos stay local (only the .webp files are published)
+assets/*.png
