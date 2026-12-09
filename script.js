@@ -1059,7 +1059,7 @@
       body.classList.remove("loading");
       lock(false);
       requestAnimationFrame(() => body.classList.add("ready"));
-    }, Math.max(0, 1000 - (performance.now() - started)));
+    }, Math.max(0, (window.__ldMin || 1000) - (performance.now() - started)));
   };
   if (document.readyState === "complete") ready(); else addEventListener("load", ready);
   setTimeout(ready, 3000);

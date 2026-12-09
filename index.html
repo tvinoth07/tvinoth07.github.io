@@ -15,13 +15,40 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=15" />
+<link rel="stylesheet" href="style.css?v=16" />
 <script>try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
 </head>
 <body class="loading">
 
 <!-- loader -->
-<div class="loader" id="loader"><div class="lg"><b>V</b></div><div class="lbar"><i></i></div></div>
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="ld-grid"></div>
+  <div class="ld-wrap">
+    <div class="ld-core">
+      <svg class="ld-rings" viewBox="0 0 200 200">
+        <circle class="r0" cx="100" cy="100" r="64"/>
+        <circle class="r1" cx="100" cy="100" r="88"/>
+        <circle class="r2" cx="100" cy="100" r="76"/>
+        <circle class="r3" cx="100" cy="100" r="64"/>
+      </svg>
+      <div class="lg"><b>V</b></div>
+    </div>
+    <div class="ld-name" id="ldName">VINOTH KUMAR T</div>
+    <div class="ld-role mono">SENIOR TEST ENGINEER &middot; KAVACH</div>
+    <div class="ld-boot mono"><div class="lbar"><i></i></div><span id="ldPct">000%</span></div>
+    <ul class="ld-log mono">
+      <li>&gt; init core modules <b>ok</b></li>
+      <li>&gt; load projects &amp; tools <b>ok</b></li>
+      <li>&gt; link interlocking <b>ok</b></li>
+      <li class="go">&gt; signal clear &middot; launching</li>
+    </ul>
+  </div>
+</div>
+<script>(function(){var rm=matchMedia("(prefers-reduced-motion: reduce)").matches,seen=false;try{seen=sessionStorage.getItem("ld")==="1";sessionStorage.setItem("ld","1")}catch(e){}
+var d=rm?400:seen?800:1700;window.__ldMin=d;document.getElementById("loader").style.setProperty("--ld",d+"ms");
+var p=document.getElementById("ldPct"),n=document.getElementById("ldName"),T=n.textContent,G="01<>/#%&*+=?AKVX",t0=performance.now();
+(function f(t){var k=Math.max(0,Math.min(1,(t-t0)/d)),r=rm?T.length:Math.floor(Math.min(1,k*1.5)*T.length),o="";p.textContent=("00"+Math.round(k*100)).slice(-3)+"%";
+for(var i=0;i<T.length;i++)o+=(i<r||T[i]===" ")?T[i]:G[Math.random()*G.length|0];n.textContent=o;if(k<1)requestAnimationFrame(f)})(t0);setTimeout(function(){n.textContent=T;p.textContent="100%"},d+60)})();</script>
 
 <!-- page-change wipe -->
 <div class="wipe" id="wipe"><div class="wipe-in"><span class="mono" id="wipeNum"></span><h3 id="wipeTitle"></h3></div></div>
@@ -34,7 +61,7 @@
 <header class="nav" id="nav">
   <a href="#home" class="brand" aria-label="Home">
     <span class="sig" aria-hidden="true"><i></i><i></i><i></i></span>
-    <span class="brand-t"><b>VINOTH KUMAR</b><small class="mono">KAVACH · TEST ENGINEER</small></span>
+    <span class="brand-t"><b>VINOTH KUMAR</b><small class="mono">SENIOR TEST ENGINEER · KAVACH</small></span>
   </a>
   <nav class="links" id="links">
     <i class="ind" id="navInd" aria-hidden="true"></i>
@@ -341,7 +368,7 @@
   <button class="intro-skip mono" id="introSkip">SKIP ›</button>
 </div>
 
-<script src="data.js?v=15"></script>
-<script src="script.js?v=15"></script>
+<script src="data.js?v=16"></script>
+<script src="script.js?v=16"></script>
 </body>
 </html>
