@@ -116,21 +116,51 @@
   $("#highlights").innerHTML = D.highlights.map((h, i) => `<div class="reveal" ${st(i)}><b>${esc(h.title)}</b><small>${esc(h.sub)}</small></div>`).join("");
   $("#stats").innerHTML = D.stats.map((s, i) => `<div class="reveal" ${st(i)}><b data-count="${esc(s.value)}">${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join("");
 
+  const ico = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  const ROOT_IC = [
+    '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+    '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
+    '<path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><path d="M12 8l1.4 2.6L16 12l-2.6 1.4L12 16l-1.4-2.6L8 12l2.6-1.4z"/>',
+    '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>',
+  ];
   $("#roots").innerHTML = D.roadmap.map((r, i) => `
     <article class="root reveal" ${st(i, 0.1)}>
+      <span class="stn">${ico(ROOT_IC[i % ROOT_IC.length])}</span>
       <div class="n">// ROOT ${pad(i + 1)} <i></i></div>
       <h3>${esc(r.title)}</h3><p>${esc(r.text)}</p><span class="tag">${esc(r.tag)}</span>
     </article>`).join("");
 
-  const half = Math.ceil(D.skills.length / 2);
-  const chips = (arr) => { const h = arr.map((s) => `<span class="skill">${esc(s)}</span>`).join(""); return h + h; };
-  $("#row1").innerHTML = chips(D.skills.slice(0, half));
-  $("#row2").innerHTML = chips(D.skills.slice(half));
+  const SK_GROUPS = [
+    ["KAVACH & Railway", '<rect x="5" y="3" width="14" height="13" rx="4"/><path d="M5 10h14M8.5 21l1.5-5M15.5 21l-1.5-5"/>',
+      ["KAVACH Annexure A1–D", "TDMA", "CRC-32", "RFID Tags", "Radio Modems", "Numato Relays", "Serial / UDP"]],
+    ["Languages", '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>', ["C++", "C", "Python", "JavaScript", "TypeScript", "C#", "HTML", "CSS"]],
+    ["Frameworks & Real-time", '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>', ["React", "Vite", "FastAPI", "WebSocket", "PySide6 / Qt", "Qt 6 Widgets", "Three.js / R3F"]],
+    ["Data & Infrastructure", '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',
+      ["MySQL 8", "PostgreSQL", "SQLite", "Docker", "Nginx", "Git", "Linux"]],
+    ["Testing & Automation", '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 14h9"/>',
+      ["Vitest", "Selenium", "Shell Scripting", "RPA Tools", "Postman", "OCR"]],
+    ["AI & Creative", '<path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><path d="M12 8l1.4 2.6L16 12l-2.6 1.4L12 16l-1.4-2.6L8 12l2.6-1.4z"/>',
+      ["Claude Code", "Prompt Engineering", "Blender"]],
+  ];
+  {
+    const have = new Set(D.skills), used = new Set();
+    const groups = SK_GROUPS.map(([name, icon, list]) => {
+      const items = list.filter((x) => have.has(x)); items.forEach((x) => used.add(x));
+      return { name, icon, items };
+    });
+    const rest = D.skills.filter((x) => !used.has(x));          // anything new in data.js still shows
+    if (rest.length) groups[4].items.push(...rest);
+    $("#skGrid").innerHTML = groups.filter((g) => g.items.length).map((g, i) => `
+      <div class="sk-card reveal${i === 0 ? " lead" : ""}" ${st(i, 0.08, 3)}>
+        <div class="sk-h"><span class="sk-ic">${ico(g.icon)}</span><b>${esc(g.name)}</b><small class="mono">${pad(g.items.length)}</small></div>
+        <div class="sk-chips">${g.items.map((x) => `<span>${esc(x)}</span>`).join("")}</div>
+      </div>`).join("");
+  }
 
   const techs = (p) => `<div class="techs">${p.tech.map((t) => `<span>${esc(t)}</span>`).join("")}</div>`;
   const shotHtml = (p, cls = "") => `<div class="p-shot${cls}"><img src="${esc(p.shots[0].src)}" alt="${esc(p.title)} screenshot" loading="lazy" /><span class="mono">▣ ${p.shots.length} SCREENS</span></div>`;
   const pointsHtml = (p, n) => `<ul>${p.points.slice(0, n).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
-  $("#projGrid").innerHTML = D.projects.map((p, i) => `
+  $("#projGrid").innerHTML = D.projects.map((p, i) => !p.featured ? "" : `
     <article class="proj reveal ${p.featured ? "featured" : ""}" data-i="${i}" tabindex="0" role="button" aria-label="${esc(p.title)} — details" ${st(i, 0.08, 3)}>
       <div>
         ${p.shots?.length && !p.featured ? shotHtml(p) : ""}
@@ -143,6 +173,48 @@
       </div>
       ${p.featured ? (p.shots?.length ? shotHtml(p, " side") : pointsHtml(p, 4)) : ""}
     </article>`).join("");
+
+  // compact grid for the other projects, with filter chips
+  const PJ_GROUP = {
+    "Lab Test Platform": "kavach", "Real-Time Platform": "kavach", "Spec Q&A": "kavach", "Desktop Tool": "kavach",
+    "Radio Monitor": "kavach", "Encoder · Hardware": "kavach",
+    "HIL Test Bench": "test", "Test Management": "test", "Configuration": "test", "Field Testing": "test",
+    "Yard Design Tool": "sim", "VDU Test Panel": "sim", "3D Simulator": "sim", "Training Simulator": "sim", "3D Animation": "sim",
+  };
+  const PJ_TABS = [["all", "All"], ["kavach", "KAVACH Tools"], ["test", "Testing & Field"], ["sim", "Simulators & 3D"], ["personal", "Personal"]];
+  const PJ_IC = {
+    kavach: '<path d="M5 12a7 7 0 0 1 14 0"/><path d="M8.5 12a3.5 3.5 0 0 1 7 0"/><path d="M12 12v9"/>',
+    test: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 14h9"/>',
+    sim: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>',
+    personal: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+  };
+  const pjGroup = (p) => /^personal/i.test(p.category) ? "personal" : PJ_GROUP[p.category] || "test";
+  const rest = D.projects.map((p, i) => ({ p, i, g: pjGroup(p) })).filter((x) => !x.p.featured);
+  $("#pjGrid").innerHTML = rest.map(({ p, i, g }, k) => `
+    <article class="proj pj reveal" data-i="${i}" data-g="${g}" tabindex="0" role="button" aria-label="${esc(p.title)} — details" ${st(k, 0.07, 3)}>
+      <div class="pj-vis${p.shots?.length ? " shot" : ""}">
+        ${p.shots?.length ? `<img src="${esc(p.shots[0].src)}" alt="" loading="lazy" />` : `<span class="pj-ic">${ico(PJ_IC[g])}</span><span class="pj-num">${pad(i + 1)}</span>`}
+      </div>
+      <div class="top"><span>// ${pad(i + 1)}</span><span class="cat">${esc(p.category)}</span></div>
+      <h3>${esc(p.title)}</h3>
+      <p>${esc(p.text)}</p>
+      <div class="bottom"><div class="techs">${p.tech.slice(0, 3).map((t) => `<span>${esc(t)}</span>`).join("")}</div><span class="more">→</span></div>
+    </article>`).join("");
+  const pfBar = $("#pfBar");
+  pfBar.innerHTML = PJ_TABS.map(([k, label]) => {
+    const n = k === "all" ? rest.length : rest.filter((x) => x.g === k).length;
+    return n ? `<button type="button" data-f="${k}" aria-pressed="${k === "all"}">${esc(label)} <small>${n}</small></button>` : "";
+  }).join("");
+  pfBar.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    const f = b.dataset.f;
+    $$("button", pfBar).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    $$(".pj", $("#pjGrid")).forEach((c) => {
+      const on = f === "all" || c.dataset.g === f;
+      c.hidden = !on;
+      if (on) { c.classList.add("in"); c.classList.remove("pop"); void c.offsetWidth; c.classList.add("pop"); }
+    });
+  });
 
   // "Continue Exploring" — project cards with line icons and soft colour glows
   const ICONS = [
@@ -260,18 +332,27 @@
   });
   requestAnimationFrame(exUpdate);
 
-  $("#timeline").insertAdjacentHTML("beforeend", D.journey.map((j) => `
-    <div class="tl-item"><div class="box reveal">
-      <span class="when">${esc(j.when)}</span><h3>${esc(j.title)}</h3>
+  $("#timeline").insertAdjacentHTML("beforeend", D.journey.map((j) => {
+    const yr = (j.when.match(/\d{4}/) || [""])[0], cur = /present/i.test(j.when);
+    return `<div class="tl-item${cur ? " cur" : ""}"><div class="box reveal">
+      <span class="when">${esc(j.when)}${cur ? ' <i class="now">● NOW</i>' : ""}</span><h3>${esc(j.title)}</h3>
       <div class="where">${esc(j.where)}</div><p>${esc(j.text)}</p>
-    </div></div>`).join(""));
+    </div><div class="tl-date reveal" aria-hidden="true"><b>${esc(yr)}</b><small class="mono">${esc(j.when.replace(/ to /i, " → ").toUpperCase())}</small></div></div>`;
+  }).join(""));
 
   $("#certs").innerHTML = D.certifications.map((c, i) => {
     const tag = c.link ? "a" : "div", attrs = c.link ? ` href="${esc(c.link)}" target="_blank" rel="noopener"` : "";
     const sub = [c.issuer, c.year, c.link && "VERIFY ↗"].filter(Boolean).join(" · ");
-    return `<${tag} class="cert reveal" ${st(i)}${attrs}><div class="ic">✦</div><h3>${esc(c.title)}</h3><small>${esc(sub)}</small></${tag}>`;
+    return `<${tag} class="cert reveal" ${st(i)}${attrs}><div class="ic">${ico('<circle cx="12" cy="9" r="6"/><path d="M9 14.5L8 22l4-2 4 2-1-7.5"/><path d="M9.5 9l1.8 1.8L14.8 7.5"/>')}</div><div class="ct"><h3>${esc(c.title)}</h3><small>${esc(sub)}</small></div></${tag}>`;
   }).join("");
-  $("#ach").innerHTML = D.achievements.map((a, i) => `<div class="reveal" ${st(i)}><span class="e">${a.icon}</span><b>${esc(a.title)}</b><p>${esc(a.text)}</p></div>`).join("");
+  const ACH_IC = [
+    [/police|safety|guard/i, '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/>'],
+    [/cycl|rally|ride/i, '<circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-7h5l3 7M10 9l2 7h-6M13 5h3"/>'],
+    [/cricket|champion|sport|first/i, '<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M10 17h4"/>'],
+    [/danc|music|art/i, '<path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>'],
+  ];
+  const achIc = (a) => (ACH_IC.find(([re]) => re.test(a.title + " " + a.text)) || [0, '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>'])[1];
+  $("#ach").innerHTML = D.achievements.map((a, i) => `<div class="reveal" ${st(i)}><span class="ai">${ico(achIc(a))}</span><b>${esc(a.title)}</b><p>${esc(a.text)}</p></div>`).join("");
 
   $("#giant").innerHTML = D.shortName.toUpperCase().split("").map((ch) => `<span>${esc(ch)}</span>`).join("");
   const c = D.contact;
@@ -283,11 +364,31 @@
   ].filter(Boolean);
   $("#direct").innerHTML = links.join("") + `<span>📍 ${esc(D.location)}</span>`;
   $("#socials").innerHTML = links.join("");
+  $("#qc").innerHTML = `<span class="mono">OR REACH ME DIRECTLY</span><div>
+    ${c.email ? `<a class="qb" href="mailto:${esc(c.email)}">${ico('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/>')}Email</a>` : ""}
+    ${c.linkedin ? `<a class="qb" href="${esc(c.linkedin)}" target="_blank" rel="noopener">${ico('<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10v6M8 7.5v.01M12 16v-6M12 12.5a2.5 2.5 0 0 1 5 0V16"/>')}LinkedIn</a>` : ""}
+    ${c.email ? `<button class="qb" type="button" id="qcCopy">${ico('<rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>')}<span>Copy email</span></button>` : ""}</div>`;
+  $("#qcCopy")?.addEventListener("click", async (e) => {
+    const lab = $("span", e.currentTarget);
+    try { await navigator.clipboard.writeText(c.email); lab.textContent = "Copied ✓"; } catch { lab.textContent = c.email; }
+    setTimeout(() => (lab.textContent = "Copy email"), 2200);
+  });
 
   // Live Lab text
   $("#liveTitle").textContent = D.live.title;
   $("#liveSub").textContent = D.live.sub;
   $("#liveNote").textContent = D.live.note;
+
+  /* ---------- station-board section headers: number + track line ---------- */
+  {
+    const order = $$("main section[id]").map((x) => x.id).filter((id) => id !== "home");
+    $$(".sec > .head").forEach((h) => {
+      const n = order.indexOf(h.parentElement.id) + 1;
+      h.classList.add("board");
+      h.insertAdjacentHTML("afterbegin", `<span class="h-num reveal" aria-hidden="true">${pad(n)}</span>`);
+      h.insertAdjacentHTML("beforeend", `<span class="h-track reveal" aria-hidden="true"><i></i></span>`);
+    });
+  }
 
   /* ---------- split headings into words for the mask reveal ---------- */
   $$(".split").forEach((el) => {
@@ -474,10 +575,10 @@
   });
   addEventListener("keydown", (e) => { if (e.key === "Escape" && lb.classList.contains("open")) { e.stopImmediatePropagation(); lbClose(); } }, true);
   document.addEventListener("click", (e) => { const t = e.target.closest(".proj,.card"); if (t) openProject(t.dataset.i); });
-  $("#projGrid").addEventListener("keydown", (e) => {
+  [$("#projGrid"), $("#pjGrid")].forEach((g) => g.addEventListener("keydown", (e) => {
     const t = e.target.closest(".proj");
     if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openProject(t.dataset.i); }
-  });
+  }));
   $("#infoBtn").onclick = () => open(`<span class="chip mono"><i class="dot"></i> // SYSTEM PROFILE</span>
     <h3>${esc(D.fullName)}</h3><p>${esc(D.about)}</p>
     <ul>${D.journey.map((j) => `<li><b>${esc(j.title)}</b> · ${esc(j.where)} <span class="tiny mono">(${esc(j.when)})</span></li>`).join("")}</ul>

@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=11" />
+<link rel="stylesheet" href="style.css?v=12" />
 <script>try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
 </head>
 <body class="loading">
@@ -248,8 +248,7 @@
     <h2 class="split">Technologies I Work With</h2>
     <p class="muted reveal">Railway safety domain expertise, real-time tooling, desktop, web and 3D, and AI-assisted engineering.</p>
   </div>
-  <div class="marquee"><div class="row" id="row1"></div></div>
-  <div class="marquee rev"><div class="row" id="row2"></div></div>
+  <div class="sk-grid" id="skGrid"></div>
 </section>
 
 <!-- PROJECTS -->
@@ -260,6 +259,8 @@
     <p class="muted reveal">Tap any project to see the full breakdown.</p>
   </div>
   <div class="proj-grid" id="projGrid"></div>
+  <div class="pf-bar reveal" id="pfBar" role="toolbar" aria-label="Filter projects"></div>
+  <div class="pj-grid" id="pjGrid"></div>
 </section>
 
 <!-- EXPERIENCE -->
@@ -303,6 +304,7 @@
       <label class="check"><input type="checkbox" required /> I give permission to contact me at this email address.</label>
       <button class="btn primary" type="submit" id="sendBtn">Send Message →</button>
       <p class="mono tiny sent" id="sent"></p>
+      <div class="qc" id="qc"></div>
     </form>
   </div>
 </section>
@@ -338,7 +340,7 @@
   <button class="intro-skip mono" id="introSkip">SKIP ›</button>
 </div>
 
-<script src="data.js?v=11"></script>
-<script src="script.js?v=11"></script>
+<script src="data.js?v=12"></script>
+<script src="script.js?v=12"></script>
 </body>
 </html>

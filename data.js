@@ -399,6 +399,6 @@ window.PORTFOLIO = {
     web3formsKey: "",
     phone: "",            // add "+91 ..." if you want it shown publicly
     github: "",           // e.g. "https://github.com/your-username"
-    linkedin: "",         // e.g. "https://linkedin.com/in/your-username"
+    linkedin: "https://www.linkedin.com/in/tvinoth-kumar/",         // e.g. "https://linkedin.com/in/your-username"
   },
 };
