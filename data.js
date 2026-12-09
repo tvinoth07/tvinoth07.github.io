@@ -12,7 +12,7 @@ window.PORTFOLIO = {
   location: "Bangalore, Karnataka",
   careerStart: "2021-12",                         // YYYY-MM of your first job
 
-  heroName: "VINOTH",                                 // the giant title
+  heroName: "VINO",                                   // the giant title
   heroSub: ["THE KAVACH ENGINEER", "RAILWAY TOOL BUILDER", "SIL-4 SAFETY TESTER", "FIELD TRIAL ENGINEER"], // red line under the name; rotates through these
   heroMeta: { tag: "SIL-4", items: ["2021 – Present", "{exp}", "{projects} Projects", "4 Companies"] },
   roleLine: "SENIOR TEST ENGINEER • KAVACH / TCAS • RAILWAY SAFETY TOOLS",
