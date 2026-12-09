@@ -8,7 +8,7 @@
 window.PORTFOLIO = {
   shortName: "Vinoth",
   fullName: "Vinoth Kumar T",
-  photo: "assets/me.webp",
+  photo: "assets/me.webp?v=2",
   location: "Bangalore, Karnataka",
   careerStart: "2021-12",                         // YYYY-MM of your first job
 
