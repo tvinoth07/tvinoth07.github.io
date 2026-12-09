@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=8" />
+<link rel="stylesheet" href="style.css?v=9" />
 <script>try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
 </head>
 <body class="loading">
@@ -101,7 +101,7 @@
       <svg viewBox="0 0 600 46" class="rb-svg">
         <defs>
           <linearGradient id="rbBodyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="rb-g1"/><stop offset=".55" class="rb-g2"/><stop offset="1" class="rb-g3"/></linearGradient>
-          <g id="rbWheel"><circle r="4"/><path d="M-4 0H4M0-4V4M-2.8-2.8L2.8 2.8M-2.8 2.8L2.8-2.8"/><circle class="rb-hub" r="1.2"/></g>
+          <g id="rbWheel"><g><circle r="4"/><path d="M-4 0H4M0-4V4M-2.8-2.8L2.8 2.8M-2.8 2.8L2.8-2.8"/><circle class="rb-hub" r="1.2"/><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur=".42s" repeatCount="indefinite"/></g></g>
           <!-- passenger coach (LHB-style proportions) -->
           <g id="rbCoach">
             <rect class="rb-under" x="10" y="32.5" width="130" height="4" rx="1"/>
@@ -339,7 +339,7 @@
   <button class="intro-skip mono" id="introSkip">SKIP ›</button>
 </div>
 
-<script src="data.js?v=8"></script>
-<script src="script.js?v=8"></script>
+<script src="data.js?v=9"></script>
+<script src="script.js?v=9"></script>
 </body>
 </html>

@@ -755,7 +755,7 @@
       }
     };
     update(0, x + L);
-    if (still) return;
+    if (still) { train.querySelector("svg")?.pauseAnimations?.(); return; }
     const frame = (t) => {
       if (!on) { last = 0; running = false; return; }
       const dt = Math.min(0.05, (t - (last || t)) / 1000); last = t;
