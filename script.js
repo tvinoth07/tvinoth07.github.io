@@ -161,17 +161,15 @@
   const shotHtml = (p, cls = "") => `<div class="p-shot${cls}"><img src="${esc(p.shots[0].src)}" alt="${esc(p.title)} screenshot" loading="lazy" /><span class="mono">▣ ${p.shots.length} SCREENS</span></div>`;
   const pointsHtml = (p, n) => `<ul>${p.points.slice(0, n).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
   $("#projGrid").innerHTML = D.projects.map((p, i) => !p.featured ? "" : `
-    <article class="proj reveal ${p.featured ? "featured" : ""}" data-i="${i}" tabindex="0" role="button" aria-label="${esc(p.title)} — details" ${st(i, 0.08, 3)}>
-      <div>
-        ${p.shots?.length && !p.featured ? shotHtml(p) : ""}
-        <div class="top"><span>// PROJECT ${pad(i + 1)}</span><span class="cat">${esc(p.category)}</span></div>
+    <article class="proj bx reveal" data-i="${i}" tabindex="0" role="button" aria-label="${esc(p.title)} — case study" ${st(i, 0.08, 3)}>
+      <div class="bx-media">${p.shots?.length ? `<img src="${esc(p.shots[0].src)}" alt="" loading="lazy" />` : ""}</div>
+      <div class="bx-body">
+        <div class="top"><span>${pad(i + 1)} / ${pad(D.projects.length)}</span><span class="cat">${esc(p.category)}</span></div>
         <h3>${esc(p.title)}</h3>
-        ${p.org ? `<div class="org">${esc(p.org)}</div>` : ""}
         <p>${esc(p.text)}</p>
-        ${p.featured && p.shots?.length ? pointsHtml(p, 3) : ""}
-        <div class="bottom">${techs(p)}<span class="more">DETAILS →</span></div>
+        <div class="bottom">${techs({ tech: p.tech.slice(0, 4) })}<span class="more">Case study <b>↗</b></span></div>
       </div>
-      ${p.featured ? (p.shots?.length ? shotHtml(p, " side") : pointsHtml(p, 4)) : ""}
+      ${p.shots?.length > 1 ? `<span class="bx-shots mono">${p.shots.length} SCREENS</span>` : ""}
     </article>`).join("");
 
   // compact grid for the other projects, with filter chips
