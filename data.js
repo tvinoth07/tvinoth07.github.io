@@ -18,18 +18,45 @@ window.PORTFOLIO = {
   roleLine: "SENIOR TEST ENGINEER • KAVACH / TCAS • RAILWAY SAFETY TOOLS",
   floats: [                                           // glass tags beside the photo (live: true = pulsing green dot)
     { title: "{expShort} YRS", sub: "Railway Safety" },
-    { title: "RDSO Field Trials", sub: "60 – 120 km/h" },
+    { title: "RDSO Field Trials", sub: "5 speeds · 60 → 120 km/h" },
     { title: "Now building", sub: "RAILVEX VDU", live: true },
   ],
   heroLine:
     "A Senior Test Engineer in Railway Safety & Signalling who tests India's KAVACH collision-avoidance system on live track with RDSO, and builds the packet injectors, decoders, DMI simulators and 3D tools the team uses every day, with Python, C, React, Qt and FastAPI.",
 
-  // "Play Intro" — each line appears in turn, then the page moves to About
+  // "Play Intro" — a short demo reel. Each scene's words live here; the "type" picks its animation.
   intro: [
     { big: "{expLong}", small: "in railway safety & signalling" },
     { big: "KAVACH · TCAS", small: "India's SIL-4 train collision avoidance system" },
-    { big: "120 km/h", small: "live-track collision trials with RDSO" },
+    { big: "60 → 120 km/h", small: "live-track collision trials with RDSO at five speeds" },
     { big: "{projects} projects", small: "test tools that replace track time with lab time" },
+  ],
+  demo: [
+    { type: "open", label: "Hello", kicker: "DEMO REEL · {year}", small: "Senior Test Engineer · KAVACH / TCAS" },
+    { type: "years", label: "Experience", big: "{expLong}", small: "in railway safety & signalling", from: "2021", to: "{year}" },
+    { type: "kavach", label: "KAVACH", big: "KAVACH · TCAS", small: "India's indigenous SIL-4 train collision avoidance system",
+      chips: ["Radio packets", "RFID tags", "On-board DMI", "Automatic braking"] },
+    { type: "speeds", label: "Speeds", kicker: "FIELD TRIALS ON LIVE TRACK", big: "Not just 120 km/h.",
+      small: "SPAD, head-on and rear-end collision trials at five speeds, on live track with RDSO.",
+      speeds: [60, 80, 100, 110, 120] },
+    { type: "tests", label: "Trials", kicker: "TESTED AT EVERY SPEED", big: "Three ways a train can go wrong.",
+      small: "Validated KAVACH's automatic braking and collision avoidance in each one.",
+      tests: [
+        { t: "SPAD", s: "Signal passed at danger" },
+        { t: "HEAD-ON", s: "Two trains, one line" },
+        { t: "REAR-END", s: "A train standing ahead" },
+      ],
+      chips: ["E70 locomotives · multiple OEMs", "EMU & WAP-7 trials · multiple zones"], note: "ILLUSTRATIVE ANIMATION" },
+    { type: "certify", label: "RDSO", kicker: "WITH RDSO · AT IRISET", big: "With RDSO, at every step.",
+      plans: [
+        { t: "ATP", s: "Acceptance Test Plan" },
+        { t: "ETCT", s: "Environmental & Climatic Test" },
+        { t: "FTP", s: "Functional Test Plan" },
+      ],
+      partners: ["GGT", "Medha", "Kernex", "HBL"],
+      stats: [{ v: 15, suf: "+", l: "critical failures resolved in live trials" }, { v: 0, l: "safety incidents" }] },
+    { type: "tools", label: "Tools", big: "{projects} projects", small: "test tools that replace track time with lab time" },
+    { type: "end", label: "Next", big: "Safety first, always.", small: "Thanks for watching" },
   ],
 
   // Live Lab console — simulated, illustrative telemetry (not real network data)
@@ -51,7 +78,7 @@ window.PORTFOLIO = {
   stats: [
     { value: "{expShort}", label: "Years in railway safety" },
     { value: "15+", label: "Critical failures resolved in live trials" },
-    { value: "120", label: "km/h max field trial speed" },
+    { value: "120", label: "km/h top of 5 field-trial speeds" },
   ],
 
   skills: [
@@ -63,7 +90,7 @@ window.PORTFOLIO = {
   ],
 
   roadmap: [
-    { title: "KAVACH Testing & Field Trials", text: "SPAD, head-on and rear-end collision trials on live track at 60–120 km/h, plus ATP, ETCT and FTP with RDSO.", tag: "Safety-critical · SIL-4" },
+    { title: "KAVACH Testing & Field Trials", text: "SPAD, head-on and rear-end collision trials on live track at 60, 80, 100, 110 and 120 km/h, plus ATP, ETCT and FTP with RDSO.", tag: "Safety-critical · SIL-4" },
     { title: "Test Tools Development", text: "Packet injectors, decoders, DMI simulators and log analysers that replace track time with lab time.", tag: "Python · C · React · Qt" },
     { title: "AI-Assisted Engineering", text: "Precise prompts, spec-grounded answers and AI-generated code reviewed against the specification and proven with tests.", tag: "Claude Code · Prompting" },
     { title: "Desktop, Web & 3D", text: "Real-time web dashboards, Qt desktop apps and 3D simulators built from real station-yard data.", tag: "FastAPI · Qt · Three.js" },

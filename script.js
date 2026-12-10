@@ -712,14 +712,21 @@
   const intro = $("#intro"), iStage = $("#introStage"), iBar = $("#introBar");
   let iTimers = [];
   const PER = 2100;
-  const endIntro = () => {
+  const endIntro = (to) => {
     if (!intro.classList.contains("open")) return;
     iTimers.forEach(clearTimeout); iTimers = [];
-    jumpTo(yOf($("#about")));
+    window.DemoReel?.stop();
+    jumpTo(yOf(to instanceof Element ? to : $("#about")));
     intro.classList.remove("open"); intro.setAttribute("aria-hidden", "true");
     lock(false);
   };
   $("#playIntro").onclick = () => {
+    if (window.DemoReel && D.demo?.length) {      // design.js: the scene-by-scene demo reel
+      lock(true);
+      intro.classList.add("open"); intro.setAttribute("aria-hidden", "false");
+      window.DemoReel.start(endIntro);
+      return;
+    }
     const lines = D.intro || [];
     iStage.innerHTML = lines.map((l) => `<div class="ln"><b>${esc(l.big)}</b><small>${esc(l.small)}</small></div>`).join("");
     const els = $$(".ln", iStage);
