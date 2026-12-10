@@ -282,10 +282,6 @@ html.cur-on .cur-dot,html.cur-on .cur-ring{opacity:1}
 @media (prefers-reduced-motion:reduce){.gs-fill{transition:none;stroke-dashoffset:0}.v3 .modal.case .modal-card{transition:none}}
 .v3 #heroMeta{display:none}
 
-/* the name again, as a thin outline in front of the portrait, so VINO stays readable across the face */
-.hx-front{z-index:3}
-.v3 .hx-front .name span{background:none!important;-webkit-text-stroke:1.4px rgba(255,255,255,.42);color:transparent}
-.v3[data-theme=light] .hx-front .name span{-webkit-text-stroke-color:rgba(18,18,23,.4)}
 /* top bar capsules: more solid so page content does not show through */
 .v3 .nav .brand,.v3 .links,.v3 .nav-r{background:rgba(14,14,19,.8)}
 .v3[data-theme=light] .nav .brand,.v3[data-theme=light] .links,.v3[data-theme=light] .nav-r{background:rgba(255,255,255,.84)}

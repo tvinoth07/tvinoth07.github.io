@@ -12,15 +12,6 @@
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fine = matchMedia("(pointer:fine)").matches;
 
-  /* ---------- hero: an outline copy of the name sits in front of the portrait ---------- */
-  const hn = $("#heroName");
-  if (hn) {
-    const fr = document.createElement("div");
-    fr.className = "hx-word hx-front"; fr.setAttribute("aria-hidden", "true");
-    fr.innerHTML = `<div class="name">${hn.innerHTML}</div>`;
-    $("#stage").after(fr);
-  }
-
   /* ---------- hero HUD: the profile at a glance, styled like a cab display ---------- */
   const hud = $("#hxHud");
   if (hud) {
