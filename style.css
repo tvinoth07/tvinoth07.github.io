@@ -622,6 +622,19 @@ body.ready .name span{animation:letter 1.1s var(--ease) forwards,shine 9s ease-i
 .tb-sig circle.on{opacity:1;filter:drop-shadow(0 0 3px currentColor)}
 [data-theme=light] .trackbg{--tb-rail:rgba(25,25,55,.17);--tb-sl:rgba(25,25,55,.07);--tb-hot:rgba(var(--rgb),.38);--tb-run:var(--a);--tb-sig:#fff}
 @media (prefers-reduced-motion:reduce){.tb-run{display:none}}
+/* trains and changing signals (illustrative) */
+.trackbg{--tb-car:#23232c;--tb-car-line:rgba(255,255,255,.14)}
+[data-theme=light] .trackbg{--tb-car:#dcdce5;--tb-car-line:rgba(25,25,55,.32)}
+.tb-route{fill:none;stroke:none}
+.tb-car rect{fill:var(--tb-car);stroke:var(--tb-car-line);stroke-width:.8}
+.tb-roof{stroke:var(--tb-car-line);stroke-width:.8}
+.tb-loco>rect:not(.tb-cab){fill:var(--a);stroke:rgba(0,0,0,.25);stroke-width:.6}
+.tb-cab{fill:rgba(255,255,255,.55)}
+.tb-lamp{opacity:.9;mix-blend-mode:screen}
+[data-theme=light] .tb-lamp{opacity:.55;mix-blend-mode:normal}
+.tb-far .tb-train{opacity:.7}
+.tb-sig circle{transition:opacity .4s}
+@media (prefers-reduced-motion:reduce){.tb-train{display:none}}
 /* cards sit on solid ground so the track plan never runs behind their text */
 .hl div,.stats div,.root,.proj,.proj.featured,.cert,.ach div,.tl-item .box,.form,.dispatch,.skill{background-color:#0c0c10}
 [data-theme=light] :is(.hl div,.stats div,.root,.proj,.cert,.ach div,.tl-item .box,.form,.dispatch,.skill){background-color:#fff}
@@ -1203,3 +1216,17 @@ body.ready .name span{animation:letter 1.1s var(--ease) forwards,shine 9s ease-i
 @media (min-width:861px) and (max-height:820px){.name{font-size:clamp(6rem,30vh,17rem)}}
 .brand-t b,.brand-t small,.nav .pill{white-space:nowrap}
 @media (max-width:1200px){.nav .pill{display:none}}
+/* ==========================================================
+   PHONES — tighter spacing, readable tables, shorter project cards
+   ========================================================== */
+@media (max-width:600px){
+  .sec{padding:60px 5vw}
+  .head.board{margin-bottom:34px}
+  .h-num{line-height:1;margin-bottom:4px}
+  .feed-head,.feed>div{grid-template-columns:80px 52px 1fr 28px;gap:8px}
+  .feed>div{font-size:.6rem;padding:8px}
+  .feed-head{padding:0 8px 8px}
+  .proj.featured ul{display:none}
+  .pj-vis{height:112px}
+  .explore{padding-top:30px}
+}

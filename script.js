@@ -483,11 +483,13 @@
     }
     lastY = y;
     progress.style.transform = `scaleX(${clamp(y / Math.max(1, maxY()), 0, 1)})`;
-    if (!still && y < vh * 1.2) {
+    if (!still && y < vh * 1.2 && innerWidth > 860) {
       const p = clamp(y / vh, 0, 1);
       stage.style.transform = `translate3d(0,${p * 140}px,0) scale(${1 + p * 0.06})`;
       heroLeft.style.transform = `translate3d(0,${-p * 90}px,0)`;
       heroLeft.style.opacity = String(clamp(1 - p * 1.3, 0, 1));
+    } else if (innerWidth <= 860 && heroLeft.style.opacity) {
+      stage.style.transform = heroLeft.style.transform = heroLeft.style.opacity = "";
     }
     const b = tl.getBoundingClientRect();
     lineFill.style.height = clamp((vh * 0.6 - b.top) / b.height, 0, 1) * 100 + "%";
@@ -1005,7 +1007,13 @@
     const mk = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
     let seed = 11;
     const R = () => (seed = (seed * 16807) % 2147483647) / 2147483647;   // seeded: the same plan on every visit
-    const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("run", e.isIntersecting)), { rootMargin: "300px 0px" });
+    let seed2 = 7;
+    const R2 = () => (seed2 = (seed2 * 48271) % 2147483647) / 2147483647; // train lengths, without moving the tracks
+    let uid = 0;
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      e.target.classList.toggle("run", e.isIntersecting);
+      if (e.target.pauseAnimations) e.isIntersecting ? e.target.unpauseAnimations() : e.target.pauseAnimations();
+    }), { rootMargin: "300px 0px" });
     const GAP = 24, RAIL = 2.6, LAMP = ["#ff3b3b", "#fbbf24", "#34d399"];
     const bz = (p, t) => { const u = 1 - t; return { x: u * u * u * p[0].x + 3 * u * u * t * p[1].x + 3 * u * t * t * p[2].x + t * t * t * p[3].x, y: u * u * u * p[0].y + 3 * u * u * t * p[1].y + 3 * u * t * t * p[2].y + t * t * t * p[3].y }; };
     const atX = (p, x) => { let lo = 0, hi = 1; for (let i = 0; i < 22; i++) { const m = (lo + hi) / 2; if (bz(p, m).x < x) lo = m; else hi = m; } return bz(p, lo); };
@@ -1022,12 +1030,27 @@
       const s = mk("g", { class: "tb-sig", transform: `translate(${f(x)} ${f(y)}) scale(1.3)` }, g);
       mk("rect", { x: -3.6, y: -10.5, width: 7.2, height: 21, rx: 3.6 }, s);
       const lit = Math.floor(R() * 3);
-      LAMP.forEach((c, k) => mk("circle", { cx: 0, cy: -5.4 + k * 5.4, r: 1.9, fill: c, style: `color:${c}`, class: k === lit ? "on" : "" }, s));
+      s._lamps = LAMP.map((c, k) => mk("circle", { cx: 0, cy: -5.4 + k * 5.4, r: 1.9, fill: c, style: `color:${c}`, class: k === lit ? "on" : "" }, s));
+      (g.ownerSVGElement._sigs ||= []).push(s);
     };
     const runner = (g, d) => {
-      const st = `--d:${(11 + R() * 12).toFixed(1)}s;--dl:${(-R() * 20).toFixed(1)}s${R() < 0.5 ? ";animation-direction:reverse" : ""}`;
-      mk("path", { d, class: "tb-run glow", pathLength: 1000, "stroke-dasharray": "60 3000", style: st }, g);
-      mk("path", { d, class: "tb-run", pathLength: 1000, "stroke-dasharray": "60 3000", style: st }, g);
+      const speed = 38 + R() * 34, ph = R(), rev = R() < 0.5;          // same three draws as before: the plan does not shift
+      if (still) return;
+      const id = "tbr" + ++uid, route = mk("path", { d, id, class: "tb-route" }, g), len = route.getTotalLength();
+      if (!len) return;
+      const dur = len / speed, cars = 3 + Math.floor(R2() * 4), step = 33 / speed;
+      const phase = ph * dur + (cars + 1) * step, lamp = g.ownerSVGElement._lamp;
+      const t = mk("g", { class: "tb-train" }, g);
+      for (let k = cars; k >= 0; k--) {          // coaches first, so the loco is drawn on top
+        const v = mk("g", { class: k ? "tb-car" : "tb-loco" }, t);
+        if (!k) mk("ellipse", { cx: 30, cy: 0, rx: 22, ry: 8, fill: `url(#${lamp})`, class: "tb-lamp" }, v);
+        mk("rect", { x: -15, y: -4.6, width: 30, height: 9.2, rx: k ? 2.4 : 4 }, v);
+        if (!k) mk("rect", { x: 7, y: -3.2, width: 5.5, height: 6.4, rx: 1.4, class: "tb-cab" }, v);
+        else mk("path", { d: "M-10 0H10", class: "tb-roof" }, v);
+        const am = mk("animateMotion", Object.assign({ dur: dur.toFixed(2) + "s", repeatCount: "indefinite", rotate: rev ? "auto-reverse" : "auto",
+          begin: (-(phase - k * step)).toFixed(2) + "s" }, rev ? { keyPoints: "1;0", keyTimes: "0;1", calcMode: "linear" } : {}), v);
+        mk("mpath", { href: "#" + id }, am);
+      }
     };
     const corridor = (svg, W, h, i, far) => {
       const g = mk("g", far ? { class: "tb-far" } : {}, svg);
@@ -1067,7 +1090,7 @@
       if (!start || !foot) return;
       const top = start.offsetTop - 40, H = foot.offsetTop + foot.offsetHeight, W = document.documentElement.clientWidth;
       if (Math.abs(W - lastW) < 2 && Math.abs(H - lastH) < 150) return;
-      lastW = W; lastH = H; seed = 11;
+      lastW = W; lastH = H; seed = 11; seed2 = 7;
       io.disconnect();
       while (host.firstChild) host.firstChild.remove();
       const full = Math.max(0, H - top);
@@ -1076,6 +1099,9 @@
         const h = Math.min(1240, full - y0);
         const svg = mk("svg", { width: W, height: h, viewBox: `0 0 ${W} ${h}` }, host);
         svg.style.top = y0 + "px";
+        const rg = mk("radialGradient", { id: (svg._lamp = "tbl" + ++uid) }, mk("defs", {}, svg));
+        mk("stop", { offset: "0", "stop-color": "#fff6d8", "stop-opacity": ".85" }, rg);
+        mk("stop", { offset: "1", "stop-color": "#ffd27a", "stop-opacity": "0" }, rg);
         corridor(svg, W, h, i + 1, true);   // a fainter line crossing the other way
         corridor(svg, W, h, i);
         io.observe(svg);
@@ -1084,6 +1110,15 @@
     const later = () => { clearTimeout(tmr); tmr = setTimeout(build, 250); };
     new ResizeObserver(later).observe(document.body);
     later();
+    if (!still) setInterval(() => {
+      $$("svg.run", host).forEach((svg) => {
+        const sg = svg._sigs;
+        if (!sg || !sg.length || Math.random() < 0.4) return;
+        const s = sg[(Math.random() * sg.length) | 0], on = s._lamps.findIndex((c) => c.classList.contains("on"));
+        const next = on === 2 ? (Math.random() < 0.5 ? 1 : 0) : on === 1 ? (Math.random() < 0.6 ? 0 : 2) : 2;   // green → yellow/red, red → green
+        s._lamps.forEach((c, k) => c.classList.toggle("on", k === next));
+      });
+    }, 2600);
   })();
 
   /* ---------- loader → reveal the hero ---------- */
