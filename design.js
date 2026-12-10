@@ -160,6 +160,107 @@
     else if (e.key === "Enter") { e.preventDefault(); run(sel); }
   }, true);
 
+
+  /* ---------- Expertise: on wide screens the four stations slide past while the section stays pinned ---------- */
+  const expo = $("#expertise"), roots = $("#roots");
+  if (expo && roots) {
+    $$(".root", roots).forEach((r, i) => r.insertAdjacentHTML("beforeend", `<span class="root-big" aria-hidden="true">${pad(i + 1)}</span>`));
+    const inner = document.createElement("div");
+    inner.className = "pin-in";
+    while (expo.firstChild) inner.appendChild(expo.firstChild);
+    expo.appendChild(inner);
+    const n = $$(".root", roots).length;
+    inner.insertAdjacentHTML("beforeend", `<div class="pin-prog mono" aria-hidden="true"><span>STATION <b id="pinNo">01</b> / ${pad(n)}</span><i><u id="pinBar"></u></i><span>KEEP SCROLLING ↓</span></div>`);
+    const mq = matchMedia("(min-width:1101px)");
+    let dist = 0, on = false;
+    const measure = () => {
+      on = mq.matches && !still;
+      expo.classList.toggle("pin", on);
+      if (!on) { expo.style.height = ""; roots.style.transform = ""; return; }
+      roots.style.transform = "";
+      dist = Math.max(0, roots.scrollWidth + roots.offsetLeft * 2 - inner.clientWidth);
+      expo.style.height = innerHeight + dist + "px";
+      update();
+    };
+    const update = () => {
+      if (!on) return;
+      const p = Math.min(1, Math.max(0, -expo.getBoundingClientRect().top / Math.max(1, dist)));
+      roots.style.transform = `translate3d(${(-p * dist).toFixed(1)}px,0,0)`;
+      $("#pinBar").style.width = (p * 100).toFixed(1) + "%";
+      let k = 0;
+      $$(".root", roots).forEach((r, i) => {
+        const b = r.getBoundingClientRect();
+        if (b.left < innerWidth * 0.92) { r.classList.add("in"); }
+        if (b.left < innerWidth * 0.5) k = i;
+        r.classList.toggle("now", b.left < innerWidth * 0.62 && b.right > innerWidth * 0.3);
+      });
+      $("#pinNo").textContent = pad(k + 1);
+    };
+    addEventListener("scroll", () => requestAnimationFrame(update), { passive: true });
+    addEventListener("resize", measure);
+    mq.addEventListener("change", measure);
+    measure();
+    setTimeout(measure, 1200);
+  }
+
+  /* ---------- Skills: pick a group and its skills orbit a hub, joined by lines ---------- */
+  const skg = $("#skGrid");
+  if (skg) {
+    const groups = $$(".sk-card", skg).map((c) => ({
+      name: $(".sk-h b", c).textContent, icon: $(".sk-ic", c).innerHTML,
+      items: $$(".sk-chips span", c).map((x) => x.textContent),
+    }));
+    const total = groups.reduce((a, g) => a + g.items.length, 0);
+    const box = document.createElement("div");
+    box.className = "skx reveal in";
+    box.innerHTML = `
+      <div class="skx-tabs" role="tablist">${groups.map((g, i) => `
+        <button role="tab" aria-selected="${!i}" data-g="${i}"><span class="skx-ic">${g.icon}</span><b>${esc(g.name)}</b><small class="mono">${pad(g.items.length)}</small><i class="skx-t"></i></button>`).join("")}
+        <p class="skx-sum mono">${total} SKILLS · ${groups.length} GROUPS</p>
+      </div>
+      <div class="skx-stage" aria-live="polite">
+        <svg class="skx-lines" aria-hidden="true"></svg>
+        <span class="skx-ring r1"></span><span class="skx-ring r2"></span>
+        <div class="skx-hub"><span class="skx-ic"></span><b></b><small class="mono"></small></div>
+        <div class="skx-nodes"></div>
+      </div>`;
+    skg.after(box);
+    skg.hidden = true;
+    const stage = $(".skx-stage", box), lines = $(".skx-lines", box), nodes = $(".skx-nodes", box), hub = $(".skx-hub", box);
+    let cur = 0, timer = 0, auto = !still;
+    const show = (gi) => {
+      cur = gi;
+      const g = groups[gi];
+      $$(".skx-tabs button", box).forEach((b, i) => { b.setAttribute("aria-selected", i === gi); b.classList.remove("run"); });
+      $(".skx-ic", hub).innerHTML = g.icon; $("b", hub).textContent = g.name; $("small", hub).textContent = `${pad(g.items.length)} SKILLS`;
+      hub.classList.remove("pop"); void hub.offsetWidth; hub.classList.add("pop");
+      const W = stage.clientWidth, H = stage.clientHeight, cx = W / 2, cy = H / 2, n = g.items.length;
+      const wide = W > 520;
+      const R = Math.min(W * 0.4, H * 0.42 * (wide ? 1.15 : 1));
+      nodes.innerHTML = g.items.map((t, i) => {
+        const a = -Math.PI / 2 + (i / n) * Math.PI * 2 + (gi % 2 ? Math.PI / n : 0);
+        const r = R * (n > 6 && i % 2 ? 0.74 : 1);
+        const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r * (wide ? 0.78 : 0.92);
+        return `<span class="skx-node" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;--k:${i}">${esc(t)}</span>`;
+      }).join("");
+      lines.setAttribute("viewBox", `0 0 ${W} ${H}`);
+      lines.innerHTML = $$(".skx-node", nodes).map((nd, i) => {
+        const x = parseFloat(nd.style.left), y = parseFloat(nd.style.top);
+        return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" style="--k:${i}" pathLength="1"/>`;
+      }).join("");
+      if (auto) { const b = $$(".skx-tabs button", box)[gi]; void b.offsetWidth; b.classList.add("run"); }
+    };
+    const next = () => { if (auto && !document.hidden && box.classList.contains("seen")) show((cur + 1) % groups.length); };
+    $(".skx-tabs", box).addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-g]"); if (!b) return;
+      auto = false; clearInterval(timer); show(+b.dataset.g);
+    });
+    new IntersectionObserver(([e]) => box.classList.toggle("seen", e.isIntersecting), { threshold: 0.25 }).observe(box);
+    show(0);
+    if (auto) timer = setInterval(next, 4200);
+    addEventListener("resize", () => show(cur));
+  }
+
   /* ---------- case-study sheet: mark it so the CSS can lay it out as a full page ---------- */
   const mb = $("#modalBody");
   if (mb) new MutationObserver(() => {
